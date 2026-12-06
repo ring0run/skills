@@ -102,6 +102,15 @@ ring0 audit --limit 50
 ring0 account
 ring0 balance
 
+ring0 orgs list
+ring0 orgs update --name "Acme Lab" --slug acme-lab --auto-attach-default-vlan false
+ring0 vlans list
+ring0 vlans create "Staging Mesh" --slug staging
+ring0 new --name db --size small --outbound deny --vlan default
+ring0 vlans attach <sandbox-id> staging
+ring0 vlans detach <sandbox-id>
+ring0 vlans rm staging
+
 ring0 gha list
 ring0 gha create --name acme-ci --owner acme-corp --repo monorepo --token-secret GITHUB_RUNNER_PAT --size default --labels self-hosted,ring0
 ```
