@@ -91,6 +91,10 @@ ring0 keys lock <key-id>
 ring0 keys relearn <key-id> --days 7
 ring0 keys grant <key-id> sandboxes:snapshots
 ring0 keys revoke <key-id>
+ring0 policy show <sandbox-id>
+ring0 policy lock <sandbox-id>
+ring0 policy allow <sandbox-id> api.stripe.com
+ring0 policy relearn <sandbox-id> --window 24h
 
 ring0 audit --limit 50
 ring0 account
