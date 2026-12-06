@@ -86,7 +86,10 @@ ring0 approve <sandbox-id> <approval-id> --reason "verified"
 ring0 deny <sandbox-id> <approval-id> --reason "unauthorized"
 
 ring0 keys list
-ring0 keys create --name ci-runner --expires-days 90
+ring0 keys create --name ci-runner --auto-scope-days 7 --expires-days 90
+ring0 keys lock <key-id>
+ring0 keys relearn <key-id> --days 7
+ring0 keys grant <key-id> sandboxes:snapshots
 ring0 keys revoke <key-id>
 
 ring0 audit --limit 50
