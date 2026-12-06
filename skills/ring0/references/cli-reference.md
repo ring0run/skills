@@ -103,7 +103,8 @@ ring0 account
 ring0 balance
 
 ring0 orgs list
-ring0 orgs update --name "Acme Lab" --slug acme-lab --auto-attach-default-vlan false
+ring0 orgs create "Acme Lab"
+ring0 orgs update --name "Acme Lab" --auto-attach-default-vlan false
 ring0 vlans list
 ring0 vlans create "Staging Mesh" --slug staging
 ring0 new --name db --size small --outbound deny --vlan default
