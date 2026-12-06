@@ -65,6 +65,8 @@ ring0 ssh-keys list
 ring0 ssh-keys add --name laptop --public-key ~/.ssh/id_ed25519.pub
 ring0 ssh-keys rm <ssh-key-id>
 
+ring0 browser <sandbox-id> --profile /root/.config/ring0-browser --open
+ring0 browser <sandbox-id> --stop
 ring0 desktop <sandbox-id> --width 1920 --height 1080 --fps 60
 ring0 screenshot <sandbox-id> -o screenshot.png --format png
 ring0 desktop <sandbox-id> --stop
