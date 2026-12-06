@@ -1,0 +1,49 @@
+# Safe YOLO Egress and Encrypted Org Vault
+
+Every ring0 microVM supports host-enforced Safe YOLO egress at zero add-on fee. Rules execute strictly outside KVM so compromised guest `root` cannot bypass them or read real secrets.
+
+## Two-Phase Pattern (Install, Then Lock Down)
+
+1. **Phase 1 (Build Image, zero secrets in guest):** Boot with `--outbound open`, install packages/agents, and take a snapshot.
+2. **Phase 2 (Locked Working MicroVM):** Boot from `--from-snapshot` with `--outbound allow`, explicit `--allow-domain` entries, host-side `--inject` secret rules, `--budget` 429 spend caps, and `--approve` human holds.
+
+```bash
+# Store real keys in the encrypted org vault
+ring0 secrets set ANTHROPIC_API_KEY --value-env ANTHROPIC_API_KEY --allow-domain api.anthropic.com
+
+# Phase 1: build clean image without secrets
+SBX_ID=$(ring0 --json new --name agent-build --size small --outbound open --idle-hibernate-secs 600 | jq -r .id)
+ring0 exec "$SBX_ID" -- bash -lc "curl -fsSL https://claude.ai/install.sh | bash && ln -sf /root/.local/bin/claude /usr/local/bin/claude"
+SNAP_ID=$(ring0 --json stop "$SBX_ID" --snapshot | jq -r .snapshot_id)
+
+# Phase 2: boot locked down
+SAFE_ID=$(ring0 --json new \
+  --name agent-safe \
+  --size small \
+  --from-snapshot "$SNAP_ID" \
+  --outbound allow \
+  --allow-domain api.anthropic.com \
+  --allow-domain github.com \
+  --allow-domain api.github.com \
+  --inject "api.anthropic.com:x-api-key:ring0_ph_ant=secret:ANTHROPIC_API_KEY" \
+  --env ANTHROPIC_API_KEY=ring0_ph_ant \
+  --budget "api.anthropic.com:/v1/messages:600:3600" \
+  --approve "api.github.com:POST:/repos" \
+  --idle-hibernate-secs 600 \
+  | jq -r .id)
+```
+
+## Rule Syntax
+
+- `--allow-domain <DOMAIN>`: Repeatable domain allowlist (implies `--outbound allow`). Unlisted domains get DNS `REFUSED`; raw IP connections drop before TCP handshake.
+- `--inject "<domain>:<header>:<placeholder>=secret:<VAULT_NAME>"`: Swaps `<placeholder>` for the encrypted vault secret strictly on TLS-verified requests to `<domain>`.
+  - Anthropic: `api.anthropic.com:x-api-key:ring0_ph_ant=secret:ANTHROPIC_API_KEY`
+  - OpenAI: `api.openai.com:Authorization:ring0_ph_oai=secret:OPENAI_API_KEY`
+  - OpenRouter: `openrouter.ai:Authorization:ring0_ph_or=secret:OPENROUTER_API_KEY`
+  - Gemini: `generativelanguage.googleapis.com:x-goog-api-key:ring0_ph_gem=secret:GEMINI_API_KEY`
+- `--budget "<domain>:<path_prefix>:<max_requests>:<window_secs>"`: Sliding-window counter that returns `HTTP 429` from the host before hitting upstream.
+- `--approve "<domain>:<METHOD>:<path_prefix>"`: Holds matching outbound requests open outside KVM until resolved via `ring0 approvals`, `ring0 approve`, `ring0 deny`, webhook, or Web Console.
+
+## Hot-Updating Policy Live
+
+Apply or tighten a network policy on a running microVM without restarting it via `PUT /api/v1/sandboxes/{id}/network-policy` (or `client.updateNetworkPolicy(id, policy)` in `@ring0/sdk`).

@@ -1,0 +1,105 @@
+# ring0 CLI Reference (v0.3.0)
+
+Every command below is checked against the real `ring0` CLI parser in CI.
+
+## Global Flags
+
+- `--api-key <API_KEY>` (or `RING0_API_KEY` env var)
+- `--json` (machine-readable JSON output)
+
+## Authentication & Updates
+
+```bash
+ring0 auth login                     # Browser login (or --with-token / --no-browser)
+ring0 auth status                    # Active account and organization
+ring0 auth logout                    # Remove local credentials and revoke device key
+ring0 auth token                     # Print resolved API token
+ring0 self-update                    # Update ring0 binary to latest verified release
+```
+
+## Sandbox Lifecycle
+
+```bash
+ring0 new --name coder --size default --hard-ttl-secs 86400 --ttl-action stop --idle-hibernate-secs 600
+ring0 list
+ring0 inspect <sandbox-id>
+ring0 update <sandbox-id> --name coder-v2 --idle-hibernate-secs 900 --ttl-action hibernate
+ring0 hibernate <sandbox-id>         # Live RAM+disk snapshot, zero idle compute billing
+ring0 wake <sandbox-id>              # Sub-500 ms restore
+ring0 --json stop <sandbox-id> --snapshot
+ring0 fork <sandbox-id> --mode live --name branch-b --idempotency-key fork-1
+ring0 fork <sandbox-id> --mode disk --name clone-b
+ring0 rm <sandbox-id>                # Destroy sandbox and settle billing (alias: delete)
+ring0 snapshot-rm <snapshot-id>
+```
+
+## Ephemeral Runs, Exec, Durable Runs, and Review
+
+```bash
+# One-command ephemeral workspace run (uploads local repo, streams output, auto-destroys on pass)
+ring0 run --size small --ttl 1800 --keep-on-failure --preview-port 3000 -- npm test
+
+# Synchronous or SSE-streamed execution
+ring0 exec <sandbox-id> --cwd /workspace --timeout 120 -- npm test
+ring0 exec --stream <sandbox-id> -- cargo test
+
+# Disconnect-safe durable runs (16 MiB / 24h host buffer, byte-offset cursor resume)
+ring0 exec --detach --idempotency-key run-1 <sandbox-id> -- npm test
+ring0 runs <sandbox-id>
+ring0 logs <sandbox-id> <run-id> --offset 0 --follow
+ring0 cancel <sandbox-id> <run-id>
+
+# PR reviewer handoff card with scoped expiring Wake-on-HTTP preview URLs
+ring0 review <sandbox-id> --compare <fork-id> --port 3000 --ttl 3600 --branch fix/cart --commit abc1234 --test-result "24 passed"
+
+# Multi-turn agent prompt over SSE (echo | shell | claude | codex | opencode)
+ring0 prompt <sandbox-id> --agent claude --thread thr-01 "Fix failing tests"
+```
+
+## Interactive Access, Desktop, and Schedules
+
+```bash
+ring0 ssh <sandbox-id>               # Authenticated WebSocket SSH (no inbound ports required)
+ring0 tunnel <sandbox-id> 3000 --local-port 13000
+ring0 ssh-keys list
+ring0 ssh-keys add --name laptop --public-key ~/.ssh/id_ed25519.pub
+ring0 ssh-keys rm <ssh-key-id>
+
+ring0 desktop <sandbox-id> --width 1920 --height 1080 --fps 60
+ring0 screenshot <sandbox-id> -o screenshot.png --format png
+ring0 desktop <sandbox-id> --stop
+
+ring0 schedule <sandbox-id> --every-secs 1800 --rehibernate --cmd "sleep 45"
+ring0 schedules <sandbox-id>
+ring0 schedule-rm <sandbox-id> <schedule-id>
+```
+
+## Vault Secrets, Approvals, Keys, Audit, and GitHub Actions
+
+```bash
+ring0 secrets set ANTHROPIC_API_KEY --value-env ANTHROPIC_API_KEY --allow-domain api.anthropic.com
+ring0 secrets list
+ring0 secrets rm ANTHROPIC_API_KEY
+
+ring0 approvals <sandbox-id>
+ring0 approve <sandbox-id> <approval-id> --reason "verified"
+ring0 deny <sandbox-id> <approval-id> --reason "unauthorized"
+
+ring0 keys list
+ring0 keys create --name ci-runner --expires-days 90
+ring0 keys revoke <key-id>
+
+ring0 audit --limit 50
+ring0 account
+ring0 balance
+
+ring0 gha list
+ring0 gha create --name acme-ci --owner acme-corp --repo monorepo --token-secret GITHUB_RUNNER_PAT --size default --labels self-hosted,ring0
+```
+
+## Exact Flag and Subcommand Conventions
+
+- Destroy a sandbox with `ring0 rm <id>` (alias: `ring0 delete <id>`).
+- Scope vault secrets to specific domains with `--allow-domain <DOMAIN>` on `ring0 secrets set`.
+- Capture a final disk snapshot on stop with `ring0 --json stop <id> --snapshot` (returns `snapshot_id`).
+- Configure GitHub Actions runner integrations with `--token-secret`, `--size`, and `--labels` on `ring0 gha create` (omit `--repo` for org-scoped runners).
