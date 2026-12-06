@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: ring0.run
   version: "0.3.0"
-  homepage: https://ring0.run/deploy
+  homepage: https://ring0.run/docs/deploy
 ---
 
 # Deploy Autonomous Agents on ring0.run
