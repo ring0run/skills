@@ -68,6 +68,9 @@ ring0 ssh-keys rm <ssh-key-id>
 ring0 browser <sandbox-id> --profile /root/.config/ring0-browser --open
 ring0 browser <sandbox-id> --stop
 ring0 desktop <sandbox-id> --width 1920 --height 1080 --fps 60
+ring0 desktop record start <sandbox-id> --target desktop --fps 30
+ring0 desktop record status <sandbox-id> --target desktop
+ring0 desktop record stop <sandbox-id> --target desktop --download demo.mp4
 ring0 screenshot <sandbox-id> -o screenshot.png --format png
 ring0 desktop <sandbox-id> --stop
 
