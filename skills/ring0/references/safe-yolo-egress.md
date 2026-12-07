@@ -43,17 +43,6 @@ SAFE_ID=$(ring0 --json new \
   - Gemini: `generativelanguage.googleapis.com:x-goog-api-key:ring0_ph_gem=secret:GEMINI_API_KEY`
 - `--budget "<domain>:<path_prefix>:<max_requests>:<window_secs>"`: Sliding-window counter that returns `HTTP 429` from the host before hitting upstream.
 - `--approve "<domain>:<METHOD>:<path_prefix>"`: Holds matching outbound requests open outside KVM until resolved via `ring0 approvals`, `ring0 approve`, `ring0 deny`, webhook, or Web Console.
-- `--approve-hibernate-after <secs>` and `--approve-timeout <secs>`: Automatically hibernate a microVM to zero compute cost while waiting on a held approval (up to `86400`s) and wake it transparently when resolved.
-- `--git-push "<domain>:<repo_prefix>:<allow_ref_prefix>"`: Auto-allows Git HTTPS pushes to matching feature branches while holding or blocking pushes to protected branches and ref deletions.
-
-## Signed Execution Receipts
-
-Verify host-signed out-of-band execution receipts offline against the public Ed25519 JWKS:
-
-```bash
-ring0 receipt issue <sandbox-id>
-ring0 receipt verify <receipt-id>
-```
 
 ## Hot-Updating Policy Live
 
