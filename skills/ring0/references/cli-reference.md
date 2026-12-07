@@ -119,6 +119,38 @@ ring0 gha list
 ring0 gha create --name acme-ci --owner acme-corp --repo monorepo --token-secret GITHUB_RUNNER_PAT --size default --labels self-hosted,ring0
 ```
 
+## Receipts, Speculative Races, Multi-VM Stacks, and CoW Volumes
+
+```bash
+ring0 receipt issue <sandbox-id>
+ring0 receipt list --sandbox <sandbox-id>
+ring0 receipt show <receipt-id>
+ring0 receipt verify <receipt-id>
+
+ring0 race start <sandbox-id> --count 3 --max-cost 2.50 --name fix-auth
+ring0 race list
+ring0 race status <race-id>
+ring0 race diff <race-id> --path /workspace
+ring0 race promote <race-id> <winner-sandbox-id>
+ring0 race cancel <race-id>
+
+ring0 stacks create staging --service agent:small --service postgres:small
+ring0 stacks list
+ring0 stacks show <stack-id>
+ring0 stacks hibernate <stack-id>
+ring0 stacks wake <stack-id>
+ring0 stacks fork <stack-id> --name staging-pr-42 --mode live
+ring0 stacks rm <stack-id>
+
+ring0 volumes create monorepo --size-gib 50
+ring0 new --name worker-1 --size small --volume monorepo:/workspace
+ring0 volumes snapshot monorepo --sandbox <sandbox-id> --revision v2
+ring0 new --name worker-2 --size small --volume monorepo@v2:/workspace:ro
+ring0 volumes list
+ring0 volumes show monorepo
+ring0 volumes rm monorepo
+```
+
 ## Exact Flag and Subcommand Conventions
 
 - Destroy a sandbox with `ring0 rm <id>` (alias: `ring0 delete <id>`).
