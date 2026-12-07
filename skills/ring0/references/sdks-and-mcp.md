@@ -27,7 +27,7 @@ Exported tools (17):
 - Safe YOLO Approvals: `ring0_list_approvals`, `ring0_resolve_approval`
 - Virtual Desktop: `ring0_desktop_screenshot`, `ring0_desktop_input`
 
-## 2. TypeScript SDK (`@ring0/sdk` v0.4.0, Node 20+, zero runtime deps)
+## 2. TypeScript SDK (`@ring0/sdk` v0.5.0, Node 20+, zero runtime deps)
 
 ```bash
 npm install @ring0/sdk
