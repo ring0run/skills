@@ -52,7 +52,7 @@ Exported tools (139 across 16 toolsets):
 - **GitHub Actions Runners & GitHub App (`ci`, 11):** `ring0_list_gha_integrations`, `ring0_create_gha_integration`, `ring0_get_gha_integration`, `ring0_update_gha_integration`, `ring0_delete_gha_integration`, `ring0_list_gha_integration_jobs`, `ring0_list_gha_jobs`, `ring0_get_gha_job_detail`, `ring0_get_github_app_status`, `ring0_list_github_app_installation_repos`, `ring0_link_github_app_installation`
 - **Account, Billing, Audit & Nodes (`account`, 10):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_get_billing_plans`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`
 
-## 2. TypeScript SDK (`@ring0/sdk` v0.7.0, Node 20+, zero runtime deps)
+## 2. TypeScript SDK (`@ring0/sdk` v0.8.0, Node 20+, zero runtime deps)
 
 ```bash
 npm install @ring0/sdk
@@ -73,7 +73,7 @@ const run = await client.startRun(sbx.id, { cmd: "npm test", idempotency_key: "t
 const chunk = await client.readRunOutput(sbx.id, run.id, { offset: 0 });
 ```
 
-## 3. Python SDK (`ring0-sdk` v0.6.0, Python 3.10+, zero runtime deps)
+## 3. Python SDK (`ring0-sdk` v0.7.0, Python 3.10+, zero runtime deps)
 
 ```bash
 pip install ring0-sdk
