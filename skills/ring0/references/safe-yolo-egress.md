@@ -45,6 +45,8 @@ SAFE_ID=$(ring0 --json new \
 - `--approve "<domain>:<METHOD>:<path_prefix>"`: Holds matching outbound requests open outside KVM until resolved via `ring0 approvals`, `ring0 approve`, `ring0 deny`, webhook, or Web Console.
 - `--approve-hibernate-after <secs>` and `--approve-timeout <secs>`: Automatically hibernate a microVM to zero compute cost while waiting on a held approval (up to `86400`s) and wake it transparently when resolved.
 - `--git-push "<domain>:<repo_prefix>:<allow_ref_prefix>"`: Auto-allows Git HTTPS pushes to matching feature branches while holding or blocking pushes to protected branches and ref deletions.
+- `--doom-loop-max-spend <USD>`, `--doom-loop-max-errors <N>`, `--doom-loop-max-stalled <N>`, `--doom-loop-action <hibernate|approval_hold|block>`, `--doom-loop-webhook <URL>`, `--doom-loop-freeze-debug`: Host-enforced doom-loop guardrail that halts runaway agents and hibernates them to zero compute cost. Reset via `ring0 doom-loop-reset <sandbox-id>`.
+- `--record-egress <DOMAINS>`, `--replay-egress <CASSETTE_ID>`, `--cassette <CASSETTE_ID>`, `--vcr-on-miss <fail|passthrough|record>`: Host-Gateway VCR recording (with secrets/auth headers scrubbed) and deterministic offline replay under `--outbound deny`.
 
 ## Signed Execution Receipts
 

@@ -151,6 +151,38 @@ ring0 volumes show monorepo
 ring0 volumes rm monorepo
 ```
 
+## Time-Travel Rewind, Host-Gateway VCR, Doom-Loop Guardrails & Live Crash Artifacts
+
+```bash
+# Semantic checkpoint ring and sub-second rewind / branching
+ring0 new --name rewind-box --size small --rewind-buffer 8 --auto-checkpoint-on-exec
+ring0 checkpoint <sandbox-id> --label pre-migration
+ring0 history <sandbox-id>
+ring0 rewind <sandbox-id> --steps 1
+ring0 rewind <sandbox-id> --to <checkpoint-id> --fork-name branch-retry
+ring0 checkpoint-delete <sandbox-id> <checkpoint-id>
+
+# Host-Gateway VCR record and air-gapped replay
+ring0 cassettes create eval-v1 --description "Recorded API responses"
+ring0 new --name recorder --size small --outbound allow --allow-domain api.openai.com --record-egress api.openai.com --cassette <cassette-id>
+ring0 cassettes flush <sandbox-id>
+ring0 new --name replayer --size small --outbound deny --replay-egress <cassette-id> --vcr-on-miss fail
+ring0 cassettes list
+ring0 cassettes show <cassette-id>
+ring0 cassettes delete <cassette-id>
+
+# Deterministic doom-loop guardrails
+ring0 new --name overnight-agent --size small --outbound allow --allow-domain api.anthropic.com --doom-loop-max-spend 10 --doom-loop-max-errors 4 --doom-loop-max-stalled 6 --doom-loop-action hibernate --doom-loop-freeze-debug
+ring0 doom-loop-reset <sandbox-id>
+
+# Live crash artifacts attached to signed execution receipts
+ring0 run --freeze-on-failure --freeze-ttl-hours 48 -- npm test
+ring0 freeze-debug <sandbox-id> --reason "triage" --ttl-hours 48
+ring0 debug <receipt-id> --ssh
+ring0 debug-artifacts list
+ring0 debug-artifacts delete <artifact-id>
+```
+
 ## Exact Flag and Subcommand Conventions
 
 - Destroy a sandbox with `ring0 rm <id>` (alias: `ring0 delete <id>`).

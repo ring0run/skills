@@ -2,7 +2,7 @@
 
 All official client packages are open source under `github.com/ring0run`.
 
-## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (125 Tools, 100% API Parity)
+## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (139 Tools, 100% API Parity)
 
 ### Hosted Remote MCP (Recommended: Browser OAuth 2.1 or Bearer API Key)
 
@@ -18,7 +18,7 @@ claude mcp add --transport http ring0 https://api.ring0.run/mcp
 
 ### Local Stdio (`@ring0/mcp-server`)
 
-Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 125 tools:
+Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 139 tools:
 
 ```json
 {
@@ -34,16 +34,16 @@ Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 a
 }
 ```
 
-Exported tools (125 across 16 toolsets):
-- **Sandboxes & Schedules (`sandboxes`, 16):** `ring0_create_sandbox`, `ring0_list_sandboxes`, `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_stop_sandbox`, `ring0_fork`, `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_create_preview_token`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`
+Exported tools (139 across 16 toolsets):
+- **Sandboxes, Schedules & Checkpoints (`sandboxes`, 20):** `ring0_create_sandbox`, `ring0_list_sandboxes`, `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_stop_sandbox`, `ring0_fork`, `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_create_preview_token`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`, `ring0_create_checkpoint`, `ring0_list_checkpoints`, `ring0_rewind_sandbox`, `ring0_delete_checkpoint`
 - **Files (`files`, 2):** `ring0_read_file`, `ring0_write_file`
 - **Durable Runs & Agent Prompts (`runs`, 6):** `ring0_start_run`, `ring0_list_runs`, `ring0_get_run`, `ring0_read_run_output`, `ring0_cancel_run`, `ring0_prompt_sandbox`
-- **Safe YOLO Egress, Approvals & VLANs (`network`, 13):** `ring0_update_network_policy`, `ring0_get_network_policy_observations`, `ring0_lock_network_policy`, `ring0_allow_network_policy_domain`, `ring0_relearn_network_policy`, `ring0_list_all_approvals`, `ring0_list_approvals`, `ring0_resolve_approval`, `ring0_list_vlans`, `ring0_create_vlan`, `ring0_delete_vlan`, `ring0_attach_sandbox_vlan`, `ring0_detach_sandbox_vlan`
+- **Safe YOLO Egress, Approvals, Guardrails, VCR & VLANs (`network`, 19):** `ring0_update_network_policy`, `ring0_get_network_policy_observations`, `ring0_lock_network_policy`, `ring0_allow_network_policy_domain`, `ring0_relearn_network_policy`, `ring0_list_all_approvals`, `ring0_list_approvals`, `ring0_resolve_approval`, `ring0_list_vlans`, `ring0_create_vlan`, `ring0_delete_vlan`, `ring0_attach_sandbox_vlan`, `ring0_detach_sandbox_vlan`, `ring0_reset_doom_loop`, `ring0_list_cassettes`, `ring0_create_cassette`, `ring0_get_cassette`, `ring0_delete_cassette`, `ring0_flush_vcr`
 - **Desktop, Recording & Browser (`desktop`, 9):** `ring0_start_desktop`, `ring0_stop_desktop`, `ring0_desktop_screenshot`, `ring0_desktop_input`, `ring0_get_desktop_recording_status`, `ring0_start_desktop_recording`, `ring0_stop_desktop_recording`, `ring0_start_browser`, `ring0_stop_browser`
 - **Snapshots & CoW Volumes (`storage`, 8):** `ring0_create_snapshot`, `ring0_list_snapshots`, `ring0_delete_snapshot`, `ring0_list_volumes`, `ring0_create_volume`, `ring0_get_volume`, `ring0_snapshot_volume`, `ring0_delete_volume`
 - **Forkable Multi-VM Stacks (`stacks`, 7):** `ring0_list_stacks`, `ring0_create_stack`, `ring0_get_stack`, `ring0_hibernate_stack`, `ring0_wake_stack`, `ring0_fork_stack`, `ring0_delete_stack`
 - **Speculative Races (`races`, 6):** `ring0_start_race`, `ring0_list_races`, `ring0_get_race`, `ring0_get_race_diffs`, `ring0_promote_race`, `ring0_cancel_race`
-- **Signed Execution Receipts (`receipts`, 6):** `ring0_get_receipt_jwks`, `ring0_issue_sandbox_receipt`, `ring0_list_sandbox_receipts`, `ring0_list_org_receipts`, `ring0_get_receipt`, `ring0_verify_receipt`
+- **Signed Execution Receipts & Crash Artifacts (`receipts`, 10):** `ring0_get_receipt_jwks`, `ring0_issue_sandbox_receipt`, `ring0_list_sandbox_receipts`, `ring0_list_org_receipts`, `ring0_get_receipt`, `ring0_verify_receipt`, `ring0_freeze_debug_artifact`, `ring0_debug_fork_receipt`, `ring0_list_debug_artifacts`, `ring0_delete_debug_artifact`
 - **Environments (`config`, 5):** `ring0_list_environments`, `ring0_create_environment`, `ring0_get_environment`, `ring0_upsert_environment`, `ring0_delete_environment`
 - **Encrypted Org Vault Secrets (`secrets`, 5):** `ring0_list_secrets`, `ring0_create_secret`, `ring0_get_secret`, `ring0_rotate_secret`, `ring0_delete_secret`
 - **SSH Keys, API Keys & OAuth Apps (`access`, 11):** `ring0_list_ssh_keys`, `ring0_add_ssh_key`, `ring0_delete_ssh_key`, `ring0_list_api_keys`, `ring0_create_api_key`, `ring0_revoke_api_key`, `ring0_lock_api_key`, `ring0_relearn_api_key`, `ring0_update_api_key_scopes`, `ring0_list_oauth_grants`, `ring0_revoke_oauth_grant`
