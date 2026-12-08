@@ -52,7 +52,7 @@ Exported tools (125 across 16 toolsets):
 - **GitHub Actions Runners & GitHub App (`ci`, 11):** `ring0_list_gha_integrations`, `ring0_create_gha_integration`, `ring0_get_gha_integration`, `ring0_update_gha_integration`, `ring0_delete_gha_integration`, `ring0_list_gha_integration_jobs`, `ring0_list_gha_jobs`, `ring0_get_gha_job_detail`, `ring0_get_github_app_status`, `ring0_list_github_app_installation_repos`, `ring0_link_github_app_installation`
 - **Account, Billing, Audit & Nodes (`account`, 10):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_get_billing_plans`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`
 
-## 2. TypeScript SDK (`@ring0/sdk` v0.5.0, Node 20+, zero runtime deps)
+## 2. TypeScript SDK (`@ring0/sdk` v0.6.0, Node 20+, zero runtime deps)
 
 ```bash
 npm install @ring0/sdk
@@ -73,7 +73,7 @@ const run = await client.startRun(sbx.id, { cmd: "npm test", idempotency_key: "t
 const chunk = await client.readRunOutput(sbx.id, run.id, { offset: 0 });
 ```
 
-## 3. Python SDK (`ring0-sdk` v0.4.0, Python 3.10+, zero runtime deps)
+## 3. Python SDK (`ring0-sdk` v0.5.0, Python 3.10+, zero runtime deps)
 
 ```bash
 pip install ring0-sdk
@@ -91,7 +91,7 @@ out = client.read_run_output(sbx.id, run.id, offset=0)
 
 ## 4. Ecosystem Adapters
 
-- **Gas City (`ring0-gascity-pack` v0.3.0):** `npm install ring0-gascity-pack` for `bootCity()` whole-city persistent microVMs and `pack.toml` Exec Session Provider (`protocol = 0`).
+- **Gas City (`ring0-gascity-pack` v0.4.0):** `npm install ring0-gascity-pack` for `bootCity()` whole-city persistent microVMs and `pack.toml` Exec Session Provider (`protocol = 0`).
 - **Vercel Eve (`@ring0/eve-adapter` v0.3.0):** `npm install @ring0/eve-adapter` drop-in sandbox provider (`transformHeaders`, `forwardURL`, OIDC JWT).
 - **GitHub Actions (`ring0run/setup-ring0@v1`):** SHA-256 verified CLI installer action plus ephemeral bare-metal runners.
 
