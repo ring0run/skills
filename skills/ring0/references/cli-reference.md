@@ -21,6 +21,7 @@ ring0 self-update                    # Update ring0 binary to latest verified re
 
 ```bash
 ring0 new --name coder --size default --hard-ttl-secs 86400 --ttl-action stop --idle-hibernate-secs 600
+ring0 new --name app --size small --template node-22 --max-llm-spend 5.00
 ring0 list
 ring0 inspect <sandbox-id>
 ring0 update <sandbox-id> --name coder-v2 --idle-hibernate-secs 900 --ttl-action hibernate
@@ -89,6 +90,10 @@ ring0 secrets rm ANTHROPIC_API_KEY
 ring0 approvals <sandbox-id>
 ring0 approve <sandbox-id> <approval-id> --reason "verified"
 ring0 deny <sandbox-id> <approval-id> --reason "unauthorized"
+ring0 slack-approvals show
+ring0 slack-approvals configure --channel C01234567 --bot-token xoxb-example --signing-secret example-secret
+ring0 slack-approvals test
+ring0 slack-approvals disable
 
 ring0 keys list
 ring0 keys create --name ci-runner --auto-scope-days 7 --expires-days 90
@@ -113,6 +118,9 @@ ring0 vlans create "Staging Mesh" --slug staging
 ring0 new --name db --size small --outbound deny --vlan default
 ring0 vlans attach <sandbox-id> staging
 ring0 vlans detach <sandbox-id>
+ring0 vlans tailscale status staging
+ring0 vlans tailscale connect staging --auth-key tskey-auth-example --advertise-vlan-routes --accept-tailnet-routes --allow-cidr 10.0.0.0/16
+ring0 vlans tailscale disconnect staging
 ring0 vlans rm staging
 
 ring0 gha list
@@ -127,12 +135,13 @@ ring0 receipt list --sandbox <sandbox-id>
 ring0 receipt show <receipt-id>
 ring0 receipt verify <receipt-id>
 
-ring0 race start <sandbox-id> --count 3 --max-cost 2.50 --name fix-auth
+ring0 race start <sandbox-id> --count 3 --max-cost 2.50 --max-llm-spend 5.00 --name fix-auth
 ring0 race list
 ring0 race status <race-id>
 ring0 race diff <race-id> --path /workspace
 ring0 race promote <race-id> <winner-sandbox-id>
 ring0 race cancel <race-id>
+ring0 race rm <race-id>
 
 ring0 stacks create staging --service agent:small --service postgres:small
 ring0 stacks list
@@ -143,12 +152,26 @@ ring0 stacks fork <stack-id> --name staging-pr-42 --mode live
 ring0 stacks rm <stack-id>
 
 ring0 volumes create monorepo --size-gib 50
+ring0 volumes create repo --size-gib 20 --tainted --dlp-action approval_hold --dlp-exempt-domain api.anthropic.com --dlp-canary CANARY_TOKEN
+ring0 volumes update repo --tainted true --dlp-exempt-domain api.anthropic.com
 ring0 new --name worker-1 --size small --volume monorepo:/workspace
 ring0 volumes snapshot monorepo --sandbox <sandbox-id> --revision v2
 ring0 new --name worker-2 --size small --volume monorepo@v2:/workspace:ro
 ring0 volumes list
 ring0 volumes show monorepo
 ring0 volumes rm monorepo
+
+ring0 templates list
+ring0 templates show node-22
+ring0 templates create my-tpl --dockerfile ./Dockerfile --warm-pool-size 2 --warm-pool-tier small
+ring0 templates build my-tpl
+ring0 templates update my-tpl --warm-pool-size 2
+ring0 templates rm my-tpl
+
+ring0 eval list
+ring0 eval run --name suite-1 --tasks-file ./tasks.json --template node-22 --cassette cas-123 --max-concurrency 4 --max-llm-spend 10.00 --freeze-on-failure
+ring0 eval show <eval-id>
+ring0 eval rm <eval-id>
 ```
 
 ## Time-Travel Rewind, Host-Gateway VCR, Doom-Loop Guardrails & Live Crash Artifacts
