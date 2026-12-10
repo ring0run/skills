@@ -2,7 +2,7 @@
 
 All official client packages are open source under `github.com/ring0run`.
 
-## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (157 Tools, 100% API Parity)
+## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (158 Tools, 100% API Parity)
 
 ### Hosted Remote MCP (Recommended: Browser OAuth 2.1 or Bearer API Key)
 
@@ -18,7 +18,7 @@ claude mcp add --transport http ring0 https://api.ring0.run/mcp
 
 ### Local Stdio (`@ring0/mcp-server`)
 
-Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 157 tools:
+Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 158 tools:
 
 ```json
 {
@@ -34,8 +34,8 @@ Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 a
 }
 ```
 
-Exported tools (157 across 18 toolsets):
-- **Sandboxes, Schedules & Checkpoints (`sandboxes`, 20):** `ring0_create_sandbox`, `ring0_list_sandboxes`, `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_stop_sandbox`, `ring0_fork`, `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_create_preview_token`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`, `ring0_create_checkpoint`, `ring0_list_checkpoints`, `ring0_rewind_sandbox`, `ring0_delete_checkpoint`
+Exported tools (158 across 18 toolsets):
+- **Sandboxes, Schedules & Checkpoints (`sandboxes`, 21):** `ring0_create_sandbox`, `ring0_list_sandboxes` (supports optional `state`, `size`, `name`, `limit`, `offset`), `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_resize_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_stop_sandbox`, `ring0_fork`, `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_create_preview_token`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`, `ring0_create_checkpoint`, `ring0_list_checkpoints`, `ring0_rewind_sandbox`, `ring0_delete_checkpoint`
 - **Files (`files`, 2):** `ring0_read_file`, `ring0_write_file`
 - **Durable Runs & Agent Prompts (`runs`, 6):** `ring0_start_run`, `ring0_list_runs`, `ring0_get_run`, `ring0_read_run_output`, `ring0_cancel_run`, `ring0_prompt_sandbox`
 - **Safe YOLO Egress, Approvals, Guardrails, VCR & VLANs (`network`, 22):** `ring0_update_network_policy`, `ring0_get_network_policy_observations`, `ring0_lock_network_policy`, `ring0_allow_network_policy_domain`, `ring0_relearn_network_policy`, `ring0_list_all_approvals`, `ring0_list_approvals`, `ring0_resolve_approval`, `ring0_list_vlans`, `ring0_create_vlan`, `ring0_delete_vlan`, `ring0_attach_sandbox_vlan`, `ring0_detach_sandbox_vlan`, `ring0_reset_doom_loop`, `ring0_list_cassettes`, `ring0_create_cassette`, `ring0_get_cassette`, `ring0_delete_cassette`, `ring0_flush_vcr`, `ring0_get_vlan_tailscale`, `ring0_configure_vlan_tailscale`, `ring0_disconnect_vlan_tailscale`
@@ -71,8 +71,10 @@ const sbx = await client.createSandbox({
   ttl_action: "destroy",
   idempotency_key: "worker-1-init",
 });
+const active = await client.listSandboxes({ state: "running", size: "small", name: "worker", limit: 20, offset: 0 });
 const run = await client.startRun(sbx.id, { cmd: "npm test", idempotency_key: "test-1" });
 const chunk = await client.readRunOutput(sbx.id, run.id, { offset: 0 });
+await client.resizeSandbox(sbx.id, { size: "default" });
 ```
 
 ## 3. Python SDK (`ring0-sdk` v0.8.0, Python 3.10+, zero runtime deps)
@@ -87,8 +89,10 @@ from ring0_sdk import Ring0Client
 
 client = Ring0Client(api_key=os.environ["RING0_API_KEY"])
 sbx = client.create_sandbox(name="py-worker", size="small", ttl_action="destroy", idempotency_key="py-1")
+active = client.list_sandboxes(state="running", size="small", name="py-worker", limit=20, offset=0)
 run = client.start_run(sbx.id, cmd="pytest -q", idempotency_key="pytest-1")
 out = client.read_run_output(sbx.id, run.id, offset=0)
+client.resize_sandbox(sbx.id, "default")
 ```
 
 ## 4. Ecosystem Adapters

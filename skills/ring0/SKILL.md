@@ -1,6 +1,6 @@
 ---
 name: ring0
-description: Provision, operate, and automate ring0.run isolated KVM microVMs via the ring0 CLI (v0.3.0), Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp) and @ring0/mcp-server (157 tools, 100% API parity), TypeScript/Python SDKs, and REST API. Use when running commands, tests, or batch evals in cloud sandboxes, building custom templates and warm pools, setting up Safe YOLO egress, Slack approvals, tainted-volume DLP, or Tailscale VLAN peering, hibernating or live-forking VMs, rewinding checkpoints, recording or replaying VCR cassettes, freezing crash artifacts, streaming durable runs, sharing preview links, or deploying agents on ring0.run.
+description: Provision, operate, and automate ring0.run isolated KVM microVMs via the ring0 CLI (v0.3.0), Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp) and @ring0/mcp-server (158 tools, 100% API parity), TypeScript/Python SDKs, and REST API. Use when running commands, tests, or batch evals in cloud sandboxes, resizing microVMs live, building custom templates and warm pools, setting up Safe YOLO egress, Slack approvals, tainted-volume DLP, or Tailscale VLAN peering, hibernating or live-forking VMs, rewinding checkpoints, recording or replaying VCR cassettes, freezing crash artifacts, streaming durable runs, sharing preview links, or deploying agents on ring0.run.
 license: MIT
 metadata:
   author: ring0.run
@@ -29,7 +29,7 @@ Use this skill whenever the user wants to run code, tests, previews, or autonomo
      ring0 run --size small --ttl 1800 --keep-on-failure --preview-port 3000 -- npm test
      ```
    - **Persistent workspace or multi-step workflow:** boot with `ring0 --json new`, run commands with `ring0 exec`, use `--detach` + `ring0 logs --follow` for long jobs, live-fork before risky refactors (`ring0 fork --mode live`), generate reviewer links (`ring0 review`), and `ring0 hibernate` between tasks.
-   - **MCP clients (Claude Desktop, Claude Code, Cursor, ChatGPT, Windsurf):** connect to the hosted OAuth 2.1 Streamable HTTP server at `https://api.ring0.run/mcp` (supports browser OAuth 2.1 login and Bearer API keys, 157 tools), or run local stdio via `npx -y @ring0/mcp-server`.
+   - **MCP clients (Claude Desktop, Claude Code, Cursor, ChatGPT, Windsurf):** connect to the hosted OAuth 2.1 Streamable HTTP server at `https://api.ring0.run/mcp` (supports browser OAuth 2.1 login and Bearer API keys, 158 tools), or run local stdio via `npx -y @ring0/mcp-server`.
    - **Application code:** use `@ring0/sdk` (TypeScript/Node 20+) or `ring0-sdk` (Python 3.10+), or inspect `https://ring0.run/openapi/v1.yaml`.
 
 ## Core CLI Commands (`ring0 v0.3.0`)
@@ -49,7 +49,8 @@ ring0 logs "$SBX_ID" "$RUN_ID" --offset 0 --follow
 ring0 runs "$SBX_ID"
 ring0 cancel "$SBX_ID" "$RUN_ID"
 
-# Live RAM+disk fork (1.59 s), PR reviewer card with Wake-on-HTTP preview, sleep, wake, destroy
+# Live resize, RAM+disk fork (1.59 s), PR reviewer card with Wake-on-HTTP preview, sleep, wake, destroy
+ring0 resize "$SBX_ID" --size default
 FORK_ID=$(ring0 --json fork "$SBX_ID" --mode live --name branch-b --idempotency-key fork-1 | jq -r .id)
 ring0 review "$SBX_ID" --compare "$FORK_ID" --port 3000 --ttl 3600
 ring0 hibernate "$SBX_ID"
@@ -83,7 +84,7 @@ Load the matching reference file on demand for exact parameters, schemas, and re
 - Full CLI subcommand and flag reference: `references/cli-reference.md`
 - Two-phase Safe YOLO egress, vault injection, spend caps, and approvals: `references/safe-yolo-egress.md`
 - All 7 live-verified agent deployment guides (with direct Markdown URLs): `references/deploy-guides.md`
-- Hosted MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (157 tools), `@ring0/sdk`, `ring0-sdk`, adapters, and OpenAPI 3.1: `references/sdks-and-mcp.md`
+- Hosted MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (158 tools), `@ring0/sdk`, `ring0-sdk`, adapters, and OpenAPI 3.1: `references/sdks-and-mcp.md`
 
 ## Live Documentation Endpoints
 

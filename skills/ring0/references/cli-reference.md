@@ -23,8 +23,10 @@ ring0 self-update                    # Update ring0 binary to latest verified re
 ring0 new --name coder --size default --hard-ttl-secs 86400 --ttl-action stop --idle-hibernate-secs 600
 ring0 new --name app --size small --template node-22 --max-llm-spend 5.00
 ring0 list
+ring0 ls --state running --size small --name coder --limit 20 --offset 0
 ring0 inspect <sandbox-id>
 ring0 update <sandbox-id> --name coder-v2 --idle-hibernate-secs 900 --ttl-action hibernate
+ring0 resize <sandbox-id> --size default  # Resize compute tier (live in place when supported)
 ring0 hibernate <sandbox-id>         # Live RAM+disk snapshot, zero idle compute billing
 ring0 wake <sandbox-id>              # Sub-500 ms restore
 ring0 --json stop <sandbox-id> --snapshot
