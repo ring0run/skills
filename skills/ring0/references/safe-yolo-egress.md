@@ -46,7 +46,7 @@ SAFE_ID=$(ring0 --json new \
 - `--approve-hibernate-after <secs>` and `--approve-timeout <secs>`: Automatically hibernate a microVM to zero compute cost while waiting on a held approval (up to `86400`s) and wake it transparently when resolved.
 - `--git-push "<domain>:<repo_prefix>:<allow_ref_prefix>"`: Auto-allows Git HTTPS pushes to matching feature branches while holding or blocking pushes to protected branches and ref deletions.
 - **HTTP/2 & gRPC (`credentials`, `budgets`, `approvals`):** Reuse existing HTTP rules on `network_policy` for HTTP/2 and gRPC endpoints by matching `domain`, `methods: ["POST"]`, and a service or RPC `path_prefix` (for example `"/acme.billing.v1.BillingService/"` or `"/acme.billing.v1.BillingService/CreateCharge"`). Metadata headers (`authorization`, `x-api-key`, etc.) are injected from host RAM and `grpc-status` trailers are preserved.
-- **Postgres, SSH / Git-over-SSH, Redis, & MySQL wire proxies (`postgres_rules`, `ssh_rules`, `redis_rules`, `mysql_rules`):** Configure `postgres_rules` (`postgres.internal:5432`), `ssh_rules` (`ssh.internal:22`), `redis_rules` (`redis.internal:6379`), and `mysql_rules` (`mysql.internal:3306`) on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console so private keys and database/cache passwords stay strictly in the encrypted org vault. `ssh_rules` pin upstream SSH host keys automatically for `github.com`, `ssh.github.com`, `gitlab.com`, `altssh.gitlab.com`, and `bitbucket.org` (and require explicit `upstream_host_key_sha256` in `SHA256:<base64>` format for custom SSH hosts), gating Git ref pushes (`allow_ref_prefixes`, `protected_refs`, `require_approval_on_protected`, `require_approval_on_delete`) and SSH exec commands (`allow_commands`, `require_approval_on_unknown_cmd`).
+- **Postgres, SSH / Git-over-SSH, Redis, MySQL, MongoDB, & Kafka wire proxies (`postgres_rules`, `ssh_rules`, `redis_rules`, `mysql_rules`, `mongo_rules`, `kafka_rules`):** Configure `postgres_rules` (`postgres.internal:5432`), `ssh_rules` (`ssh.internal:22`), `redis_rules` (`redis.internal:6379`), `mysql_rules` (`mysql.internal:3306`), `mongo_rules` (`mongo.internal:27017`), and `kafka_rules` (`kafka.internal:9092`) on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console so private keys and database/cache/broker passwords stay strictly in the encrypted org vault. `ssh_rules` pin upstream SSH host keys automatically for `github.com`, `ssh.github.com`, `gitlab.com`, `altssh.gitlab.com`, and `bitbucket.org` (and require explicit `upstream_host_key_sha256` in `SHA256:<base64>` format for custom SSH hosts), gating Git ref pushes (`allow_ref_prefixes`, `protected_refs`, `require_approval_on_protected`, `require_approval_on_delete`) and SSH exec commands (`allow_commands`, `require_approval_on_unknown_cmd`).
 
 ### Redis wire proxy (`redis_rules`)
 
@@ -97,6 +97,64 @@ Store your MySQL password in the encrypted org vault (`ring0 secrets set STAGING
       "dummy_user": "agent",
       "dummy_password": "dummy_mysql_password",
       "mode": "approve_writes",
+      "approval_timeout_secs": 300,
+      "approval_hibernate_after_secs": 60
+    }
+  ]
+}
+```
+
+### MongoDB wire proxy (`mongo_rules`)
+
+Store your MongoDB password in the encrypted org vault (`ring0 secrets set STAGING_MONGO_PASS --allow-domain mongo.staging.example.com`) and configure `mongo_rules` on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console. Agents connect to `mongo.internal:27017` with dummy guest credentials while the host injects real vault passwords over TLS (`upstream_tls: true`, authentication database `auth_source`, default `admin`) and enforces `read_only`, `approve_writes`, or `approve_destructive` modes:
+
+```json
+{
+  "outbound": "allow",
+  "mongo_rules": [
+    {
+      "id": "mongo-staging",
+      "host_alias": "mongo.internal",
+      "listen_port": 27017,
+      "upstream_host": "mongo.staging.example.com",
+      "upstream_port": 27017,
+      "upstream_database": "staging_app",
+      "auth_source": "admin",
+      "upstream_user": "app_svc",
+      "upstream_password": "secret:STAGING_MONGO_PASS",
+      "upstream_tls": true,
+      "dummy_user": "agent",
+      "dummy_password": "dummy_mongo_password",
+      "mode": "approve_writes",
+      "approval_timeout_secs": 300,
+      "approval_hibernate_after_secs": 60
+    }
+  ]
+}
+```
+
+### Kafka wire proxy (`kafka_rules`)
+
+Store your Kafka SASL password in the encrypted org vault (`ring0 secrets set STAGING_KAFKA_PASS --allow-domain kafka.staging.example.com`) and configure `kafka_rules` on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console. Agents connect to `kafka.internal:9092` with dummy guest SASL credentials while the host authenticates upstream over TLS (`upstream_tls: true`) using `sasl_mechanism` (`SCRAM-SHA-256`, `SCRAM-SHA-512`, `PLAIN`, or `NONE`), scopes topics with `allow_topics`, and enforces `read_only`, `approve_writes`, or `approve_destructive` modes:
+
+```json
+{
+  "outbound": "allow",
+  "kafka_rules": [
+    {
+      "id": "kafka-staging",
+      "host_alias": "kafka.internal",
+      "listen_port": 9092,
+      "upstream_host": "kafka.staging.example.com",
+      "upstream_port": 9092,
+      "sasl_mechanism": "SCRAM-SHA-256",
+      "sasl_username": "kafka_svc",
+      "sasl_password": "secret:STAGING_KAFKA_PASS",
+      "upstream_tls": true,
+      "dummy_username": "agent",
+      "dummy_password": "dummy_kafka_password",
+      "mode": "approve_writes",
+      "allow_topics": ["events.staging", "agent-tasks"],
       "approval_timeout_secs": 300,
       "approval_hibernate_after_secs": 60
     }
