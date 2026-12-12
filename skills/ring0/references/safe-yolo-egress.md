@@ -46,7 +46,63 @@ SAFE_ID=$(ring0 --json new \
 - `--approve-hibernate-after <secs>` and `--approve-timeout <secs>`: Automatically hibernate a microVM to zero compute cost while waiting on a held approval (up to `86400`s) and wake it transparently when resolved.
 - `--git-push "<domain>:<repo_prefix>:<allow_ref_prefix>"`: Auto-allows Git HTTPS pushes to matching feature branches while holding or blocking pushes to protected branches and ref deletions.
 - **HTTP/2 & gRPC (`credentials`, `budgets`, `approvals`):** Reuse existing HTTP rules on `network_policy` for HTTP/2 and gRPC endpoints by matching `domain`, `methods: ["POST"]`, and a service or RPC `path_prefix` (for example `"/acme.billing.v1.BillingService/"` or `"/acme.billing.v1.BillingService/CreateCharge"`). Metadata headers (`authorization`, `x-api-key`, etc.) are injected from host RAM and `grpc-status` trailers are preserved.
-- **Postgres & SSH / Git-over-SSH wire proxies (`postgres_rules`, `ssh_rules`):** Configure `postgres_rules` (`postgres.internal:5432`) and `ssh_rules` (`ssh.internal:22`) on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console so private keys and database passwords stay strictly in the encrypted org vault. `ssh_rules` pin upstream SSH host keys automatically for `github.com`, `ssh.github.com`, `gitlab.com`, `altssh.gitlab.com`, and `bitbucket.org` (and require explicit `upstream_host_key_sha256` in `SHA256:<base64>` format for custom SSH hosts), gating Git ref pushes (`allow_ref_prefixes`, `protected_refs`, `require_approval_on_protected`, `require_approval_on_delete`) and SSH exec commands (`allow_commands`, `require_approval_on_unknown_cmd`).
+- **Postgres, SSH / Git-over-SSH, Redis, & MySQL wire proxies (`postgres_rules`, `ssh_rules`, `redis_rules`, `mysql_rules`):** Configure `postgres_rules` (`postgres.internal:5432`), `ssh_rules` (`ssh.internal:22`), `redis_rules` (`redis.internal:6379`), and `mysql_rules` (`mysql.internal:3306`) on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console so private keys and database/cache passwords stay strictly in the encrypted org vault. `ssh_rules` pin upstream SSH host keys automatically for `github.com`, `ssh.github.com`, `gitlab.com`, `altssh.gitlab.com`, and `bitbucket.org` (and require explicit `upstream_host_key_sha256` in `SHA256:<base64>` format for custom SSH hosts), gating Git ref pushes (`allow_ref_prefixes`, `protected_refs`, `require_approval_on_protected`, `require_approval_on_delete`) and SSH exec commands (`allow_commands`, `require_approval_on_unknown_cmd`).
+
+### Redis wire proxy (`redis_rules`)
+
+Store your Redis password in the encrypted org vault (`ring0 secrets set STAGING_REDIS_PASS --allow-domain redis.staging.example.com`) and configure `redis_rules` on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console. Agents connect to `redis.internal:6379` while the host injects real credentials over TLS (`upstream_tls: true`), pins logical DB `upstream_db` (`0` to `15`), restricts keys to `allow_key_prefixes`, and enforces `read_only`, `approve_writes`, or `approve_destructive` modes:
+
+```json
+{
+  "outbound": "allow",
+  "redis_rules": [
+    {
+      "id": "redis-staging",
+      "host_alias": "redis.internal",
+      "listen_port": 6379,
+      "upstream_host": "redis.staging.example.com",
+      "upstream_port": 6379,
+      "upstream_username": "agent_ro",
+      "upstream_password": "secret:STAGING_REDIS_PASS",
+      "upstream_tls": true,
+      "upstream_db": 0,
+      "dummy_password": "dummy_redis_password",
+      "mode": "approve_writes",
+      "allow_key_prefixes": ["agent:", "cache:"],
+      "approval_timeout_secs": 300,
+      "approval_hibernate_after_secs": 60
+    }
+  ]
+}
+```
+
+### MySQL wire proxy (`mysql_rules`)
+
+Store your MySQL password in the encrypted org vault (`ring0 secrets set STAGING_MYSQL_PASS --allow-domain mysql.staging.example.com`) and configure `mysql_rules` on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console. Agents connect to `mysql.internal:3306` with dummy guest credentials while the host injects real vault passwords over TLS (`upstream_tls: true`) and enforces `read_only`, `approve_writes`, or `approve_destructive` modes:
+
+```json
+{
+  "outbound": "allow",
+  "mysql_rules": [
+    {
+      "id": "mysql-staging",
+      "host_alias": "mysql.internal",
+      "listen_port": 3306,
+      "upstream_host": "mysql.staging.example.com",
+      "upstream_port": 3306,
+      "upstream_database": "staging_app",
+      "upstream_user": "app_svc",
+      "upstream_password": "secret:STAGING_MYSQL_PASS",
+      "upstream_tls": true,
+      "dummy_user": "agent",
+      "dummy_password": "dummy_mysql_password",
+      "mode": "approve_writes",
+      "approval_timeout_secs": 300,
+      "approval_hibernate_after_secs": 60
+    }
+  ]
+}
+```
 - `--doom-loop-max-spend <USD>`, `--doom-loop-max-errors <N>`, `--doom-loop-max-stalled <N>`, `--doom-loop-action <hibernate|approval_hold|block>`, `--doom-loop-webhook <URL>`, `--doom-loop-freeze-debug`: Host-enforced doom-loop guardrail that halts runaway agents and hibernates them to zero compute cost. Reset via `ring0 doom-loop-reset <sandbox-id>`.
 - `--record-egress <DOMAINS>`, `--replay-egress <CASSETTE_ID>`, `--cassette <CASSETTE_ID>`, `--vcr-on-miss <fail|passthrough|record>`: Host-Gateway VCR recording (with secrets/auth headers scrubbed) and deterministic offline replay under `--outbound deny`.
 
