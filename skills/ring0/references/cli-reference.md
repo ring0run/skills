@@ -135,7 +135,7 @@ ring0 gha create --name acme-ci --owner acme-corp --repo monorepo --token-secret
 ring0 receipt issue <sandbox-id>
 ring0 receipt list --sandbox <sandbox-id>
 ring0 receipt show <receipt-id>
-ring0 receipt verify <receipt-id>
+ring0 --json receipt show <receipt-id> | ring0 receipt verify - --offline
 
 ring0 race start <sandbox-id> --count 3 --max-cost 2.50 --max-llm-spend 5.00 --name fix-auth
 ring0 race list
