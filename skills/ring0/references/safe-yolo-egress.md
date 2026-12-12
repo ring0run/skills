@@ -45,6 +45,8 @@ SAFE_ID=$(ring0 --json new \
 - `--approve "<domain>:<METHOD>:<path_prefix>"`: Holds matching outbound requests open outside KVM until resolved via `ring0 approvals`, `ring0 approve`, `ring0 deny`, webhook, or Web Console.
 - `--approve-hibernate-after <secs>` and `--approve-timeout <secs>`: Automatically hibernate a microVM to zero compute cost while waiting on a held approval (up to `86400`s) and wake it transparently when resolved.
 - `--git-push "<domain>:<repo_prefix>:<allow_ref_prefix>"`: Auto-allows Git HTTPS pushes to matching feature branches while holding or blocking pushes to protected branches and ref deletions.
+- **HTTP/2 & gRPC (`credentials`, `budgets`, `approvals`):** Reuse existing HTTP rules on `network_policy` for HTTP/2 and gRPC endpoints by matching `domain`, `methods: ["POST"]`, and a service or RPC `path_prefix` (for example `"/acme.billing.v1.BillingService/"` or `"/acme.billing.v1.BillingService/CreateCharge"`). Metadata headers (`authorization`, `x-api-key`, etc.) are injected from host RAM and `grpc-status` trailers are preserved.
+- **Postgres & SSH / Git-over-SSH wire proxies (`postgres_rules`, `ssh_rules`):** Configure `postgres_rules` (`postgres.internal:5432`) and `ssh_rules` (`ssh.internal:22`) on `network_policy` via REST API, SDKs, MCP (`ring0_update_network_policy`), or Console so private keys and database passwords stay strictly in the encrypted org vault. `ssh_rules` pin upstream SSH host keys automatically for `github.com`, `ssh.github.com`, `gitlab.com`, `altssh.gitlab.com`, and `bitbucket.org` (and require explicit `upstream_host_key_sha256` in `SHA256:<base64>` format for custom SSH hosts), gating Git ref pushes (`allow_ref_prefixes`, `protected_refs`, `require_approval_on_protected`, `require_approval_on_delete`) and SSH exec commands (`allow_commands`, `require_approval_on_unknown_cmd`).
 - `--doom-loop-max-spend <USD>`, `--doom-loop-max-errors <N>`, `--doom-loop-max-stalled <N>`, `--doom-loop-action <hibernate|approval_hold|block>`, `--doom-loop-webhook <URL>`, `--doom-loop-freeze-debug`: Host-enforced doom-loop guardrail that halts runaway agents and hibernates them to zero compute cost. Reset via `ring0 doom-loop-reset <sandbox-id>`.
 - `--record-egress <DOMAINS>`, `--replay-egress <CASSETTE_ID>`, `--cassette <CASSETTE_ID>`, `--vcr-on-miss <fail|passthrough|record>`: Host-Gateway VCR recording (with secrets/auth headers scrubbed) and deterministic offline replay under `--outbound deny`.
 
@@ -54,7 +56,7 @@ Verify host-signed out-of-band execution receipts offline against the public Ed2
 
 ```bash
 ring0 receipt issue <sandbox-id>
-ring0 receipt verify <receipt-id>
+ring0 --json receipt show <receipt-id> | ring0 receipt verify - --offline
 ```
 
 ## Hot-Updating Policy Live
