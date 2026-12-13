@@ -2,7 +2,7 @@
 
 All official client packages are open source under `github.com/ring0run`.
 
-## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (158 Tools, 100% API Parity)
+## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (159 Tools, 100% API Parity)
 
 ### Hosted Remote MCP (Recommended: Browser OAuth 2.1 or Bearer API Key)
 
@@ -18,7 +18,7 @@ claude mcp add --transport http ring0 https://api.ring0.run/mcp
 
 ### Local Stdio (`@ring0/mcp-server`)
 
-Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 158 tools:
+Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 159 tools:
 
 ```json
 {
@@ -34,7 +34,9 @@ Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 a
 }
 ```
 
-Exported tools (158 across 18 toolsets):
+Use `ring0_demo_info` with `action="info"`, TypeScript `getDemoInfo()` or Python `get_demo_info()` to read the time limits and Console link. Only the Console can run a demo. Subscribe before using the CLI, SDKs or MCP for your own work.
+
+Exported tools (159 across 18 toolsets):
 - **Sandboxes, Schedules & Checkpoints (`sandboxes`, 21):** `ring0_create_sandbox`, `ring0_list_sandboxes` (supports optional `state`, `size`, `name`, `limit`, `offset`), `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_resize_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_stop_sandbox`, `ring0_fork`, `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_create_preview_token`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`, `ring0_create_checkpoint`, `ring0_list_checkpoints`, `ring0_rewind_sandbox`, `ring0_delete_checkpoint`
 - **Files (`files`, 2):** `ring0_read_file`, `ring0_write_file`
 - **Durable Runs & Agent Prompts (`runs`, 6):** `ring0_start_run`, `ring0_list_runs`, `ring0_get_run`, `ring0_read_run_output`, `ring0_cancel_run`, `ring0_prompt_sandbox`
@@ -52,7 +54,7 @@ Exported tools (158 across 18 toolsets):
 - **Webhooks & Slack Approvals (`automation`, 9):** `ring0_list_webhooks`, `ring0_create_webhook`, `ring0_delete_webhook`, `ring0_rotate_webhook`, `ring0_test_webhook`, `ring0_get_slack_approvals`, `ring0_configure_slack_approvals`, `ring0_delete_slack_approvals`, `ring0_test_slack_approvals`
 - **Organizations (`orgs`, 5):** `ring0_list_orgs`, `ring0_create_org`, `ring0_update_org`, `ring0_delete_org`, `ring0_set_active_org`
 - **GitHub Actions Runners & GitHub App (`ci`, 11):** `ring0_list_gha_integrations`, `ring0_create_gha_integration`, `ring0_get_gha_integration`, `ring0_update_gha_integration`, `ring0_delete_gha_integration`, `ring0_list_gha_integration_jobs`, `ring0_list_gha_jobs`, `ring0_get_gha_job_detail`, `ring0_get_github_app_status`, `ring0_list_github_app_installation_repos`, `ring0_link_github_app_installation`
-- **Account, Billing, Audit & Nodes (`account`, 10):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_get_billing_plans`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`
+- **Account, Billing, Audit & Nodes (`account`, 11):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_get_billing_plans`, `ring0_demo_info`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`
 
 ## 2. TypeScript SDK (`@ring0/sdk` v0.10.0, Node 20+, zero runtime deps)
 
