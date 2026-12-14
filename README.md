@@ -35,7 +35,7 @@ npx skills add ring0run/skills --list
 ## Links
 
 - Documentation: [https://ring0.run/docs](https://ring0.run/docs)
-- Agent Deployment Guides: [https://ring0.run/deploy](https://ring0.run/deploy) ([Markdown index](https://ring0.run/deploy.md))
+- Agent Deployment Guides: [https://ring0.run/docs/deploy](https://ring0.run/docs/deploy) ([Markdown index](https://ring0.run/deploy.md))
 - OpenAPI 3.1 Specification: [https://ring0.run/openapi/v1.yaml](https://ring0.run/openapi/v1.yaml)
 - LLM Reference: [https://ring0.run/llms.txt](https://ring0.run/llms.txt) and [https://ring0.run/llms-full.txt](https://ring0.run/llms-full.txt)
 
