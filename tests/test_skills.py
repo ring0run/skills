@@ -34,9 +34,10 @@ class TestRing0SkillsPackage(unittest.TestCase):
     def test_skills_directory_contains_valid_skills(self) -> None:
         self.assertTrue(SKILLS_DIR.is_dir(), "skills/ directory must exist")
         skill_dirs = sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir())
-        self.assertGreaterEqual(len(skill_dirs), 3, "expected at least 3 ring0 skills")
+        self.assertGreaterEqual(len(skill_dirs), 4, "expected at least 4 ring0 skills")
         names = {p.name for p in skill_dirs}
         self.assertIn("ring0", names)
+        self.assertIn("ring0-procedures", names)
         self.assertIn("ring0-deploy-agents", names)
         self.assertIn("ring0-github-runners", names)
 

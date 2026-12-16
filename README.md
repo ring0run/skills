@@ -14,6 +14,7 @@ Or install a single skill:
 
 ```bash
 npx skills add ring0run/skills --skill ring0
+npx skills add ring0run/skills --skill ring0-procedures
 npx skills add ring0run/skills --skill ring0-deploy-agents
 npx skills add ring0run/skills --skill ring0-github-runners
 ```
@@ -28,14 +29,15 @@ npx skills add ring0run/skills --list
 
 | Skill | Purpose |
 | :--- | :--- |
-| [`ring0`](./skills/ring0/SKILL.md) | Operate ring0 microVMs via the `ring0` CLI (`v0.3.0`), Hosted OAuth 2.1 MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (159 tools), `@ring0/sdk`, `ring0-sdk`, live resizing, Safe YOLO egress, Slack interactive approvals, tainted-volume DLP, Tailscale VLAN peering, custom templates, batch evals, doom-loop guardrails, semantic rewind, Host-Gateway VCR, crash artifacts, durable runs, live forks, hibernation, and PR preview cards (`ring0 review`). |
+| [`ring0`](./skills/ring0/SKILL.md) | Operate ring0 microVMs via the `ring0` CLI (`v0.3.0`), Hosted OAuth 2.1 MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (173 tools), `@ring0/sdk`, `ring0-sdk`, governed Go Procedures, live resizing, Safe YOLO egress, Slack interactive approvals, tainted-volume DLP, Tailscale VLAN peering, custom templates, batch evals, doom-loop guardrails, semantic rewind, Host-Gateway VCR, crash artifacts, durable runs, live forks, hibernation, and PR preview cards (`ring0 review`). |
+| [`ring0-procedures`](./skills/ring0-procedures/SKILL.md) | Author, simulate, submit for human review, and invoke deterministic two-phase Go Procedures (`github.com/ring0run/procedure-go/ring0`) with strict JSON Schemas, vault-bound capabilities, host-enforced approval thresholds, adversarial fuzzing, and durable outbox notifications. |
 | [`ring0-deploy-agents`](./skills/ring0-deploy-agents/SKILL.md) | Deploy Claude Code, Codex CLI, Gas City, Hermes Agent, OpenClaw, OpenCode, Rakazo, and OpenBot inside isolated KVM microVMs using the Two-Phase Safe YOLO install-then-lockdown workflow and live-verified Markdown guides. |
 | [`ring0-github-runners`](./skills/ring0-github-runners/SKILL.md) | Configure drop-in ephemeral bare-metal GitHub Actions runners (`ring0 gha`), warm-cache snapshots, and the `ring0run/setup-ring0@v1` action. |
 
 ## Links
 
 - Documentation: [https://ring0.run/docs](https://ring0.run/docs)
-- Agent Deployment Guides: [https://ring0.run/docs/deploy](https://ring0.run/docs/deploy) ([Markdown index](https://ring0.run/deploy.md))
+- Agent Deployment Guides: [https://ring0.run/deploy](https://ring0.run/deploy) ([Markdown index](https://ring0.run/deploy.md))
 - OpenAPI 3.1 Specification: [https://ring0.run/openapi/v1.yaml](https://ring0.run/openapi/v1.yaml)
 - LLM Reference: [https://ring0.run/llms.txt](https://ring0.run/llms.txt) and [https://ring0.run/llms-full.txt](https://ring0.run/llms-full.txt)
 

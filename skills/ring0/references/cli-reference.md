@@ -208,6 +208,25 @@ ring0 debug-artifacts list
 ring0 debug-artifacts delete <artifact-id>
 ```
 
+## Governed Procedures
+
+```bash
+ring0 procedures list
+ring0 procedures get <procedure-id>
+ring0 procedures create --slug stripe-refund --name "Stripe Refund" --description "Issue governed refunds" --source ./procedure.go --input-schema ./input.json --output-schema ./output.json --capabilities ./caps.json --fixtures ./fixtures.json
+ring0 procedures revise <procedure-id> --summary "Add currency guard" --source ./procedure.go
+ring0 procedures simulate <procedure-id> --revision 1
+ring0 procedures test-input <procedure-id> --input '{"charge_id":"ch_123","refund_cents":5000}' --simulate-decision approve --simulate-drift
+ring0 procedures submit <procedure-id> --revision 1
+ring0 procedures approve <procedure-id> --revision 1 --note "Verified"
+ring0 procedures policy <procedure-id> --policy-field refund_cents --auto-approve-max 25000 --daily-value-cap 250000
+ring0 procedures invoke <procedure-id> --input '{"charge_id":"ch_123","refund_cents":5000}' --idempotency-key refund-101
+ring0 procedures invocations <procedure-id>
+ring0 procedures invocation <procedure-id> <invocation-id>
+ring0 procedures decide <procedure-id> <invocation-id> --decision approve
+ring0 procedures retry-outbox <procedure-id> <invocation-id>
+```
+
 ## Exact Flag and Subcommand Conventions
 
 - Destroy a sandbox with `ring0 rm <id>` (alias: `ring0 delete <id>`).

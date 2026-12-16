@@ -1,13 +1,14 @@
 # Live-Verified Agent Deployment Guides
 
-All 7 deployment guides on `ring0.run` are maintained in sync with `ring0` CLI `v0.3.0+` and ship token-efficient raw Markdown twins (`.md`) designed for direct agent ingestion.
+The deployment guides on `ring0.run` are maintained in sync with `ring0` CLI `v0.3.0+` and ship token-efficient raw Markdown twins (`.md`) designed for direct agent ingestion.
 
-- **Guide Hub:** `https://ring0.run/docs/deploy` (Markdown: `https://ring0.run/deploy.md`)
+- **Guide Hub:** `https://ring0.run/deploy` (Markdown: `https://ring0.run/deploy.md`)
 
 | Agent / Stack | Category | Tier | Raw Markdown Twin (Fetch This) | Interactive Guide |
 | :--- | :--- | :--- | :--- | :--- |
 | **Claude Code** (Anthropic) | Coding agent | `small` / `default` | `https://ring0.run/deploy/claude-code.md` | `https://ring0.run/deploy/claude-code` |
 | **Codex CLI** (OpenAI) | Coding agent | `small` / `default` | `https://ring0.run/deploy/codex.md` | `https://ring0.run/deploy/codex` |
+| **DeerFlow** | Private file analysis with Ollama and Qwen | `large` | `https://ring0.run/deploy/deerflow.md` | `https://ring0.run/docs/deploy/deerflow` |
 | **Gas City** (`gastownhall/gascity` + `ring0-gascity-pack`) | Multi-agent factory | `default` city / `small` session | `https://ring0.run/deploy/gascity.md` | `https://ring0.run/deploy/gascity` |
 | **Hermes Agent** (Nous Research) | Persistent agent | `small` (`default` w/ browser) | `https://ring0.run/deploy/hermes.md` | `https://ring0.run/deploy/hermes` |
 | **OpenClaw** | Personal assistant | `small` (`default` w/ browser) | `https://ring0.run/deploy/openclaw.md` | `https://ring0.run/deploy/openclaw` |
