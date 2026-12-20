@@ -2,7 +2,7 @@
 
 The deployment guides on `ring0.run` are maintained in sync with `ring0` CLI `v0.3.0+` and ship token-efficient raw Markdown twins (`.md`) designed for direct agent ingestion.
 
-- **Guide Hub:** `https://ring0.run/deploy` (Markdown: `https://ring0.run/deploy.md`)
+- **Guide Hub:** `https://ring0.run/docs/deploy` (Markdown: `https://ring0.run/deploy.md`)
 
 | Agent / Stack | Category | Tier | Raw Markdown Twin (Fetch This) | Interactive Guide |
 | :--- | :--- | :--- | :--- | :--- |
