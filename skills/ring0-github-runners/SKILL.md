@@ -48,7 +48,7 @@ jobs:
 
 ### Default Security Guardrails
 
-- Integrations default to **private repositories only** (`allow_public_repos: false`) and **block external fork pull requests and `pull_request_target` workflows** (`allow_fork_prs: false`).
+- Integrations default to **private repositories only** (`allow_public_repos: false`) and **block external fork pull requests and public-repo `pull_request_target` workflows** (`allow_fork_prs: false`). Same-repo PRs on private repositories (including internal `pull_request_target` runs) work by default.
 - Fine-grained PATs need `Actions: Read` in addition to runner registration permissions so Ring0 can verify workflow-run origin before booting a microVM.
 - Explicitly opt in via `--allow-public-repos` / `--allow-fork-prs` on `ring0 gha create` or in the Console (requires a browser session or admin privileges).
 
