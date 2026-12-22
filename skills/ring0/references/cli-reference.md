@@ -63,6 +63,7 @@ ring0 prompt <sandbox-id> --agent claude --thread thr-01 "Fix failing tests"
 
 ```bash
 ring0 ssh <sandbox-id>               # Authenticated WebSocket SSH (no inbound ports required)
+ring0 ssh <sandbox-id> -i ~/.ssh/id_ed25519
 ring0 tunnel <sandbox-id> 3000 --local-port 13000
 ring0 ssh-keys list
 ring0 ssh-keys add --name laptop --public-key ~/.ssh/id_ed25519.pub
