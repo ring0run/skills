@@ -46,6 +46,12 @@ jobs:
       - run: docker compose version && npm ci && npm test
 ```
 
+### Default Security Guardrails
+
+- Integrations default to **private repositories only** (`allow_public_repos: false`) and **block external fork pull requests and `pull_request_target` workflows** (`allow_fork_prs: false`).
+- Fine-grained PATs need `Actions: Read` in addition to runner registration permissions so Ring0 can verify workflow-run origin before booting a microVM.
+- Explicitly opt in via `--allow-public-repos` / `--allow-fork-prs` on `ring0 gha create` or in the Console (requires a browser session or admin privileges).
+
 ### Per-Job Label Overrides
 
 - Size tiers: `ring0-micro`, `ring0-small`, `ring0-default`, `ring0-large`, `ring0-xlarge`

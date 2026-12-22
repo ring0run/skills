@@ -57,7 +57,7 @@ Exported tools (184 across 19 toolsets):
 - **Account, Billing, Audit & Nodes (`account`, 10):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_get_billing_plans`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`
 - **Procedures & Event-Bound Authority (`procedures`, 26):** `list_procedures`, `create_procedure`, `get_procedure`, `create_procedure_revision`, `simulate_procedure`, `submit_procedure_for_approval`, `test_procedure_input`, `save_procedure_test_case`, `approve_procedure`, `update_procedure_policy`, `invoke_procedure`, `list_procedure_invocations`, `get_procedure_invocation`, `decide_procedure_approval`, `act_on_procedure_invocation`, `list_authority_sources`, `create_authority_source`, `get_authority_source`, `update_authority_source`, `rotate_authority_source_secret`, `test_authority_source_extract`, `mint_authority_event`, `list_authority_grants`, `get_authority_grant`, `revoke_authority_grant`, `reconcile_authority_grant`
 
-## 2. TypeScript SDK (`@ring0/sdk` v0.11.0, Node 20+, zero runtime deps)
+## 2. TypeScript SDK (`@ring0/sdk` v0.12.0, Node 20+, zero runtime deps)
 
 ```bash
 npm install @ring0/sdk
@@ -80,7 +80,7 @@ const chunk = await client.readRunOutput(sbx.id, run.id, { offset: 0 });
 await client.resizeSandbox(sbx.id, { size: "default" });
 ```
 
-## 3. Python SDK (`ring0-sdk` v0.10.0, Python 3.10+, zero runtime deps)
+## 3. Python SDK (`ring0-sdk` v0.11.0, Python 3.10+, zero runtime deps)
 
 ```bash
 pip install ring0-sdk
@@ -101,8 +101,8 @@ client.resize_sandbox(sbx.id, "default")
 ## 4. Go Procedures SDK & Ecosystem Adapters
 
 - **Go Procedures SDK (`github.com/ring0run/procedure-go/ring0`):** zero-dependency helper SDK for authoring deterministic two-phase Go Procedures (`Plan` and `Execute`), injected automatically during offline compilation and installable locally via `go get github.com/ring0run/procedure-go/ring0`.
-- **Gas City (`ring0-gascity-pack` v0.5.0):** `npm install ring0-gascity-pack` for `bootCity()` whole-city persistent microVMs and `pack.toml` Exec Session Provider (`protocol = 0`).
-- **Vercel Eve (`@ring0/eve-adapter` v0.4.0):** `npm install @ring0/eve-adapter` drop-in sandbox provider (`transformHeaders`, `forwardURL`, OIDC JWT).
+- **Gas City (`ring0-gascity-pack` v0.6.0):** `npm install ring0-gascity-pack` for `bootCity()` whole-city persistent microVMs and `pack.toml` Exec Session Provider (`protocol = 0`).
+- **Vercel Eve (`@ring0/eve-adapter` v0.5.0):** `npm install @ring0/eve-adapter` drop-in sandbox provider (`transformHeaders`, `forwardURL`, OIDC JWT).
 - **GitHub Actions (`ring0run/setup-ring0@v1`):** SHA-256 verified CLI installer action plus ephemeral bare-metal runners.
 
 ## 5. OpenAPI 3.1 Schema
