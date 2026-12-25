@@ -59,7 +59,7 @@ Exported tools (212 across 19 toolsets):
 - **Account, Billing, Audit & Nodes (`account`, 17):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_billing_usage`, `ring0_sandbox_usage`, `ring0_get_billing_plans`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`, `ring0_docs_ask`, `ring0_get_oidc_jwks`, `ring0_list_oidc_trust_bindings`, `ring0_create_oidc_trust_binding`, `ring0_delete_oidc_trust_binding`
 - **Procedures & Event-Bound Authority (`procedures`, 26):** `list_procedures`, `create_procedure`, `get_procedure`, `create_procedure_revision`, `simulate_procedure`, `submit_procedure_for_approval`, `test_procedure_input`, `save_procedure_test_case`, `approve_procedure`, `update_procedure_policy`, `invoke_procedure`, `list_procedure_invocations`, `get_procedure_invocation`, `decide_procedure_approval`, `act_on_procedure_invocation`, `list_authority_sources`, `create_authority_source`, `get_authority_source`, `update_authority_source`, `rotate_authority_source_secret`, `test_authority_source_extract`, `mint_authority_event`, `list_authority_grants`, `get_authority_grant`, `revoke_authority_grant`, `reconcile_authority_grant`
 
-## 2. TypeScript SDK (`@ring0/sdk` v0.12.0, Node 20+, zero runtime deps)
+## 2. TypeScript SDK (`@ring0/sdk` v0.13.0, Node 20+, zero runtime deps)
 
 ```bash
 npm install @ring0/sdk
@@ -85,7 +85,7 @@ await client.resizeSandbox(sbx.id, { size: "default" });
 const usage = await client.getBillingUsage({ group_by: "label:team", label: "env:prod" });
 ```
 
-## 3. Python SDK (`ring0-sdk` v0.11.0, Python 3.10+, zero runtime deps)
+## 3. Python SDK (`ring0-sdk` v0.12.0, Python 3.10+, zero runtime deps)
 
 ```bash
 pip install ring0-sdk
