@@ -68,6 +68,19 @@ SNAP_ID=$(ring0 --json stop "$SBX_ID" --snapshot | jq -r .snapshot_id)
 
 Pass `--cache-snapshot "$SNAP_ID"` to `ring0 gha create` or target `ring0-snapshot:<snap-id>` in `runs-on`.
 
+### Debugging Failed Jobs and Right-Sizing Runners
+
+Launch a clean, secret-free Safe YOLO debug sandbox for any non-blocked CI job, or inspect CPU and RAM right-sizing telemetry advice:
+
+```bash
+ring0 gha jobs
+ring0 gha debug <job-id> --size default --ttl 7200 --ssh
+ring0 gha right-sizing <job-id>
+ring0 right-sizing <sandbox-id> --range 24h
+```
+
+Debug sandboxes enforce default-deny outbound networking, never copy CI workflow secrets or runner tokens, and seed `/root/.ring0-ci-debug.json` and `/root/ring0-ci-repro.sh`.
+
 ## Mode 2: CLI Setup Action (`ring0run/setup-ring0@v1`)
 
 Install the SHA-256 verified `ring0` CLI on any GitHub-hosted runner:

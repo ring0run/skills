@@ -11,6 +11,7 @@ Every command below is checked against the real `ring0` CLI parser in CI.
 
 ```bash
 ring0 auth login                     # Browser login (or --with-token / --no-browser)
+ring0 auth login --no-browser --scope sandboxes:read --scope sandboxes:operate --ttl-days 7
 ring0 auth status                    # Active account and organization
 ring0 auth logout                    # Remove local credentials and revoke device key
 ring0 auth token                     # Print resolved API token
@@ -20,18 +21,29 @@ ring0 self-update                    # Update ring0 binary to latest verified re
 ## Sandbox Lifecycle
 
 ```bash
-ring0 new --name coder --size default --hard-ttl-secs 86400 --ttl-action stop --idle-hibernate-secs 600
-ring0 new --name app --size small --template node-22 --max-llm-spend 5.00
+ring0 new --name coder --size default --hard-ttl-secs 86400 --ttl-action stop --idle-hibernate-secs 600 --max-compute-cost 2.00 --compute-cost-action hibernate --pre-hibernate-grace-secs 30 --pre-delete-grace-secs 15 --ttl-warning-secs 300
+ring0 new --name app --size small --template node-22 --max-llm-spend 5.00 --label team=ml --label env=staging
+ring0 new --name scratch --size small --ephemeral
+ring0 named up worker-1 --size small --idle-hibernate-secs 600 --ttl-warning-secs 300
+ring0 named get worker-1
 ring0 list
-ring0 ls --state running --size small --name coder --limit 20 --offset 0
+ring0 ls --state running --size small --name coder --label team=ml --limit 20 --offset 0
 ring0 inspect <sandbox-id>
-ring0 update <sandbox-id> --name coder-v2 --idle-hibernate-secs 900 --ttl-action hibernate
+ring0 update <sandbox-id> --name coder-v2 --idle-hibernate-secs 900 --ttl-action hibernate --max-compute-cost 3.00 --pre-hibernate-grace-secs 30 --pre-delete-grace-secs 15 --label team=ml
 ring0 resize <sandbox-id> --size default  # Resize compute tier (live in place when supported)
+ring0 right-sizing <sandbox-id> --range 24h  # Inspect CPU/RAM right-sizing advice and savings
+ring0 right-sizing <sandbox-id> --apply      # Apply recommended live resize when advised
 ring0 hibernate <sandbox-id>         # Live RAM+disk snapshot, zero idle compute billing
 ring0 wake <sandbox-id>              # Sub-500 ms restore
+ring0 wake <sandbox-id> --reboot     # Clean disk-only cold boot preserving files without restoring RAM
+ring0 keep-awake <sandbox-id> --for 2h   # Renewable keep-awake lease pausing idle auto-hibernation
+ring0 keep-awake <sandbox-id> --status
+ring0 keep-awake <sandbox-id> --release
+ring0 timeline <sandbox-id> --limit 25   # Historical billing-aligned lifecycle events & termination reason
 ring0 --json stop <sandbox-id> --snapshot
-ring0 fork <sandbox-id> --mode live --name branch-b --idempotency-key fork-1
+ring0 fork <sandbox-id> --mode live --name branch-b --label branch=candidate --idempotency-key fork-1
 ring0 fork <sandbox-id> --mode disk --name clone-b
+ring0 fork <sandbox-id> --mode disk --name trial-b --ephemeral
 ring0 rm <sandbox-id>                # Destroy sandbox and settle billing (alias: delete)
 ring0 snapshot-rm <snapshot-id>
 ```
@@ -40,20 +52,29 @@ ring0 snapshot-rm <snapshot-id>
 
 ```bash
 # One-command ephemeral workspace run (uploads local repo, streams output, auto-destroys on pass)
-ring0 run --size small --ttl 1800 --keep-on-failure --preview-port 3000 -- npm test
+ring0 run --size small --ttl 1800 --keep-on-failure --preview-port 3000 --label team=ci -- npm test
+ring0 run --size small --no-upload --ephemeral -- npm test
 
 # Synchronous or SSE-streamed execution
 ring0 exec <sandbox-id> --cwd /workspace --timeout 120 -- npm test
 ring0 exec --stream <sandbox-id> -- cargo test
 
-# Disconnect-safe durable runs (16 MiB / 24h host buffer, byte-offset cursor resume)
-ring0 exec --detach --idempotency-key run-1 <sandbox-id> -- npm test
+# Disconnect-safe durable runs (16 MiB / 24h host buffer, byte-offset cursor resume, wait, exit webhooks)
+ring0 exec --detach --idempotency-key run-1 --callback-url https://hooks.example.com/run <sandbox-id> -- npm test
 ring0 runs <sandbox-id>
+ring0 runs wait <sandbox-id> <run-id> --timeout-secs 60
 ring0 logs <sandbox-id> <run-id> --offset 0 --follow
 ring0 cancel <sandbox-id> <run-id>
 
 # PR reviewer handoff card with scoped expiring Wake-on-HTTP preview URLs
 ring0 review <sandbox-id> --compare <fork-id> --port 3000 --ttl 3600 --branch fix/cart --commit abc1234 --test-result "24 passed"
+
+# Per-port inbound preview authentication policies (private, password, key, public_webhook)
+ring0 preview-ports list <sandbox-id>
+ring0 preview-ports set <sandbox-id> --port 3000 --mode password --password "shared-demo-pass" --label "Staging UI"
+ring0 preview-ports set <sandbox-id> --port 8080 --mode key --rotate-key
+ring0 preview-ports set <sandbox-id> --port 8372 --mode public_webhook --webhook-secret-ref STRIPE_WEBHOOK_SECRET --webhook-signature-header X-Hub-Signature-256 --webhook-signature-prefix "sha256="
+ring0 preview-ports rm <sandbox-id> 8080
 
 # Multi-turn agent prompt over SSE (echo | shell | claude | codex | opencode)
 ring0 prompt <sandbox-id> --agent claude --thread thr-01 "Fix failing tests"
@@ -75,6 +96,13 @@ ring0 desktop <sandbox-id> --width 1920 --height 1080 --fps 60
 ring0 desktop record start <sandbox-id> --target desktop --fps 30
 ring0 desktop record status <sandbox-id> --target desktop
 ring0 desktop record stop <sandbox-id> --target desktop --download demo.mp4
+ring0 desktop input click <sandbox-id> 400 300 --count 2 --modifier ctrl
+ring0 desktop input drag <sandbox-id> 100 200 500 450 --steps 12 --modifier shift
+ring0 desktop input scroll <sandbox-id> 400 300 --delta-x -4 --delta-y 2
+ring0 desktop input mouse-down <sandbox-id> --x 120 --y 240 --button 1
+ring0 desktop input mouse-up <sandbox-id> --button 1
+ring0 desktop input key-down <sandbox-id> shift
+ring0 desktop input key-up <sandbox-id> shift
 ring0 screenshot <sandbox-id> -o screenshot.png --format png
 ring0 desktop <sandbox-id> --stop
 
@@ -97,6 +125,10 @@ ring0 slack-approvals show
 ring0 slack-approvals configure --channel C01234567 --bot-token xoxb-example --signing-secret example-secret
 ring0 slack-approvals test
 ring0 slack-approvals disable
+ring0 otel get
+ring0 otel set --endpoint https://otlp.example.com/v1/traces --auth-secret-ref secret:OTEL_TOKEN --include-event sandbox.lifecycle --include-event sandbox.exec
+ring0 otel test
+ring0 otel rm
 
 ring0 keys list
 ring0 keys create --name ci-runner --auto-scope-days 7 --expires-days 90
@@ -112,6 +144,8 @@ ring0 policy relearn <sandbox-id> --window 24h
 ring0 audit --limit 50
 ring0 account
 ring0 balance
+ring0 usage --group-by label:team --label env=prod
+ring0 usage --sandbox <sandbox-id>
 
 ring0 orgs list
 ring0 orgs create "Acme Lab"
@@ -128,6 +162,9 @@ ring0 vlans rm staging
 
 ring0 gha list
 ring0 gha create --name acme-ci --owner acme-corp --repo monorepo --token-secret GITHUB_RUNNER_PAT --size default --labels self-hosted,ring0
+ring0 gha jobs
+ring0 gha debug <job-id> --size default --ttl 7200 --ssh
+ring0 gha right-sizing <job-id>
 ```
 
 ## Receipts, Speculative Races, Multi-VM Stacks, and CoW Volumes
@@ -226,6 +263,22 @@ ring0 procedures invocations <procedure-id>
 ring0 procedures invocation <procedure-id> <invocation-id>
 ring0 procedures decide <procedure-id> <invocation-id> --decision approve
 ring0 procedures retry-outbox <procedure-id> <invocation-id>
+```
+
+## BYO Upstream Egress Proxy & OIDC Workload Identity / Cloud WIF
+
+```bash
+# Launch sandbox routed through a BYO upstream proxy with Vault-backed off-VM credentials
+ring0 new --name corp-agent --size small --outbound allow --allow-domain api.openai.com --upstream-proxy socks5s://egress.corp.example:1080 --upstream-proxy-user corp-agent --upstream-proxy-secret-ref secret:CORP_PROXY_PASS --upstream-proxy-bypass internal.corp --upstream-proxy-sandbox-id-header
+ring0 policy test-upstream <sandbox-id> --url socks5s://egress.corp.example:1080 --username corp-agent --secret-ref secret:CORP_PROXY_PASS --timeout-secs 5
+
+# Outbound ES256 workload identity & inbound keyless Cloud WIF trust bindings
+ring0 auth oidc-jwks
+ring0 auth oidc-token <sandbox-id> --audience sts.amazonaws.com --ttl-secs 300
+ring0 auth oidc-bindings list
+ring0 auth oidc-bindings create --name gha-deploy --issuer https://token.actions.githubusercontent.com --audience https://api.ring0.run --subject-pattern "repo:acme/*:ref:refs/heads/main" --claim repository_owner=acme --scopes sandboxes:read,sandboxes:operate --max-ttl-secs 900
+ring0 auth oidc-bindings delete <binding-id>
+ring0 auth oidc-exchange --binding-id <binding-id> --token-env ACTIONS_ID_TOKEN --ttl-secs 600
 ```
 
 ## Exact Flag and Subcommand Conventions
