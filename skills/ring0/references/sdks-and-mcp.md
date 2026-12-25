@@ -2,7 +2,15 @@
 
 All official client packages are open source under `github.com/ring0run`.
 
-## 1. Hosted OAuth 2.1 MCP Server & Local `@ring0/mcp-server` (212 Tools, 100% API Parity)
+## 1. Zero-Auth Public Docs MCP (`https://ring0.run/docs/mcp`) & Hosted Control Plane MCP (`https://api.ring0.run/mcp`, 215 Tools)
+
+### Zero-Auth Public Docs MCP (No Account Required)
+
+Give coding agents read-only documentation search (`search_docs`, `read_doc`, `submit_feedback`) without an API key:
+
+```bash
+claude mcp add --transport http ring0-docs https://ring0.run/docs/mcp
+```
 
 ### Hosted Remote MCP (Recommended: Browser OAuth 2.1 or Bearer API Key)
 
@@ -20,7 +28,7 @@ claude mcp add --transport http ring0 https://api.ring0.run/mcp
 
 ### Local Stdio (`@ring0/mcp-server`)
 
-Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 212 tools, `--toolsets core` (`RING0_MCP_TOOLSETS`), `--sandbox <SANDBOX_ID>` (`RING0_MCP_SANDBOX`), and `[redacted]` output scrubbing:
+Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 215 tools, `--toolsets core` (`RING0_MCP_TOOLSETS`), `--sandbox <SANDBOX_ID>` (`RING0_MCP_SANDBOX`), and `[redacted]` output scrubbing:
 
 ```json
 {
@@ -38,7 +46,7 @@ Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 a
 
 Select a plan in the [Console](https://ring0.run/console) before using the CLI, SDKs or MCP.
 
-Exported tools (212 across 19 toolsets):
+Exported tools (215 across 19 toolsets):
 - **Sandboxes, Schedules & Checkpoints (`sandboxes`, 32):** `ring0_create_sandbox` (supports optional org vault `secrets`, compute spend cap, zero-retention `ephemeral: true`, unique `external_id` / `on_conflict`, `ttl_warning_secs`, `pre_hibernate_grace_secs`, `pre_delete_grace_secs`, and indexed `labels`), `ring0_get_or_create_named_sandbox`, `ring0_get_named_sandbox`, `ring0_list_sandboxes` (supports optional `state`, `size`, `name`, `label`, `label_key`, `label_value`, `limit`, `offset`), `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_resize_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_get_keep_awake`, `ring0_set_keep_awake`, `ring0_release_keep_awake`, `ring0_get_sandbox_timeline`, `ring0_stop_sandbox`, `ring0_fork` (supports optional `ephemeral: true` and `labels`; omit or pass `false` to promote an ephemeral sandbox into a persistent fork), `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_sandbox_right_sizing`, `ring0_create_preview_token`, `ring0_list_preview_ports`, `ring0_set_preview_ports`, `ring0_delete_preview_port`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`, `ring0_create_checkpoint`, `ring0_list_checkpoints`, `ring0_rewind_sandbox`, `ring0_delete_checkpoint`, `ring0_mint_sandbox_oidc_token` (note: microVM `deletion_protection` is disabled by default, read-only over MCP/SDK/CLI/API, and can only be toggled from an authenticated Dashboard UI session; deleting a protected microVM returns `409 deletion_protected` until disabled in the Dashboard UI; ephemeral sandboxes auto-destroy on stop or idle timeout and return `409 ephemeral_sandbox` on manual hibernation or persistent snapshot creation)
 - **Files (`files`, 2):** `ring0_read_file`, `ring0_write_file`
 - **Durable Runs & Agent Prompts (`runs`, 7):** `ring0_start_run`, `ring0_list_runs`, `ring0_get_run`, `ring0_wait_run`, `ring0_read_run_output`, `ring0_cancel_run`, `ring0_prompt_sandbox`
@@ -52,7 +60,7 @@ Exported tools (212 across 19 toolsets):
 - **Signed Execution Receipts & Crash Artifacts (`receipts`, 10):** `ring0_get_receipt_jwks`, `ring0_issue_sandbox_receipt`, `ring0_list_sandbox_receipts`, `ring0_list_org_receipts`, `ring0_get_receipt`, `ring0_verify_receipt`, `ring0_freeze_debug_artifact`, `ring0_debug_fork_receipt`, `ring0_list_debug_artifacts`, `ring0_delete_debug_artifact`
 - **Environments (`config`, 5):** `ring0_list_environments`, `ring0_create_environment`, `ring0_get_environment`, `ring0_upsert_environment`, `ring0_delete_environment`
 - **Encrypted Org Vault Secrets (`secrets`, 5):** `ring0_list_secrets`, `ring0_create_secret`, `ring0_get_secret`, `ring0_rotate_secret`, `ring0_delete_secret`
-- **SSH Keys, API Keys & OAuth Apps (`access`, 13):** `ring0_list_ssh_keys`, `ring0_add_ssh_key`, `ring0_delete_ssh_key`, `ring0_list_api_keys`, `ring0_create_api_key`, `ring0_api_key_self`, `ring0_attenuate_api_key`, `ring0_revoke_api_key`, `ring0_lock_api_key`, `ring0_relearn_api_key`, `ring0_update_api_key_scopes`, `ring0_list_oauth_grants`, `ring0_revoke_oauth_grant`
+- **SSH Keys, API Keys & OAuth Apps (`access`, 16):** `ring0_list_ssh_keys`, `ring0_add_ssh_key`, `ring0_delete_ssh_key`, `ring0_list_api_keys`, `ring0_create_api_key`, `ring0_api_key_self`, `ring0_attenuate_api_key`, `ring0_revoke_api_key`, `ring0_lock_api_key`, `ring0_relearn_api_key`, `ring0_update_api_key_scopes`, `ring0_update_api_key`, `ring0_rotate_api_key`, `ring0_get_api_key_usage`, `ring0_list_oauth_grants`, `ring0_revoke_oauth_grant`
 - **Webhooks, Slack Approvals & OpenTelemetry Export (`automation`, 13):** `ring0_list_webhooks`, `ring0_create_webhook`, `ring0_delete_webhook`, `ring0_rotate_webhook`, `ring0_test_webhook`, `ring0_get_slack_approvals`, `ring0_configure_slack_approvals`, `ring0_delete_slack_approvals`, `ring0_test_slack_approvals`, `ring0_get_otel_config`, `ring0_set_otel_config`, `ring0_delete_otel_config`, `ring0_test_otel_config`
 - **Organizations (`orgs`, 5):** `ring0_list_orgs`, `ring0_create_org`, `ring0_update_org`, `ring0_delete_org`, `ring0_set_active_org`
 - **GitHub Actions Runners & GitHub App (`ci`, 13):** `ring0_list_gha_integrations`, `ring0_create_gha_integration`, `ring0_get_gha_integration`, `ring0_update_gha_integration`, `ring0_delete_gha_integration`, `ring0_list_gha_integration_jobs`, `ring0_list_gha_jobs`, `ring0_get_gha_job_detail`, `ring0_debug_gha_job`, `ring0_gha_job_right_sizing`, `ring0_get_github_app_status`, `ring0_list_github_app_installation_repos`, `ring0_link_github_app_installation`
