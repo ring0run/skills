@@ -6,6 +6,7 @@ The deployment guides on `ring0.run` are maintained in sync with `ring0` CLI `v0
 
 | Agent / Stack | Category | Tier | Raw Markdown Twin (Fetch This) | Interactive Guide |
 | :--- | :--- | :--- | :--- | :--- |
+| **Capy Org Docks** (`@ring0/capy-dock` + `dispatch.sh`) | Org dock KVM backend | `small` to `xlarge` (`default` warmup) | `https://ring0.run/deploy/capy-docks.md` | `https://ring0.run/docs/deploy/capy-docks` |
 | **Claude Code** (Anthropic) | Coding agent | `small` / `default` | `https://ring0.run/deploy/claude-code.md` | `https://ring0.run/deploy/claude-code` |
 | **Codex CLI** (OpenAI) | Coding agent | `small` / `default` | `https://ring0.run/deploy/codex.md` | `https://ring0.run/deploy/codex` |
 | **DeerFlow** | Private file analysis with Ollama and Qwen | `large` | `https://ring0.run/deploy/deerflow.md` | `https://ring0.run/docs/deploy/deerflow` |

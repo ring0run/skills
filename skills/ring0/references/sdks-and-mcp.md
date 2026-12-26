@@ -122,6 +122,7 @@ usage = client.get_billing_usage(group_by="label:team", label="env:prod")
 ## 4. Go Procedures SDK & Ecosystem Adapters
 
 - **Go Procedures SDK (`github.com/ring0run/procedure-go/ring0`):** zero-dependency helper SDK for authoring deterministic two-phase Go Procedures (`Plan` and `Execute`), injected automatically during offline compilation and installable locally via `go get github.com/ring0run/procedure-go/ring0`.
+- **Capy Org Docks (`@ring0/capy-dock` v0.1.0):** `npm install -g @ring0/capy-dock` (`ring0-capy-dock` `--dispatch` driver + zero-Node `scripts/dispatch.sh` + `warmup`/`verify` helpers) implementing Capy's full Org Docks contract including Project Snapshots (`commit`, `image_list`, `image_delete`).
 - **Gas City (`ring0-gascity-pack` v0.6.0):** `npm install ring0-gascity-pack` for `bootCity()` whole-city persistent microVMs and `pack.toml` Exec Session Provider (`protocol = 0`).
 - **Vercel Eve (`@ring0/eve-adapter` v0.5.0):** `npm install @ring0/eve-adapter` drop-in sandbox provider (`transformHeaders`, `forwardURL`, OIDC JWT).
 - **GitHub Actions (`ring0run/setup-ring0@v1`):** SHA-256 verified CLI installer action plus ephemeral bare-metal runners.
