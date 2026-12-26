@@ -87,6 +87,7 @@ Load the matching reference file on demand for exact parameters, schemas, and re
 - Full CLI subcommand and flag reference: `references/cli-reference.md`
 - Two-phase Safe YOLO egress, vault injection, spend caps, and approvals: `references/safe-yolo-egress.md`
 - Live-verified agent deployment guides (with direct Markdown URLs): `references/deploy-guides.md`
+- Copy-paste migration guides from Runloop/Ona, E2B, Daytona, and Boat.dev (with direct Markdown URLs): `references/migration-guides.md`
 - Hosted MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (215 tools), Zero-Auth Docs MCP (`https://ring0.run/docs/mcp`), `@ring0/sdk`, `ring0-sdk`, adapters, and OpenAPI 3.1: `references/sdks-and-mcp.md`
 
 ## Live Documentation Endpoints
@@ -96,3 +97,4 @@ Load the matching reference file on demand for exact parameters, schemas, and re
 - Safe YOLO overview (Markdown): `https://ring0.run/docs/guides/safe-yolo-overview.md`
 - Agent API access diagnostics (Markdown): `https://ring0.run/docs/guides/agent-access.md`
 - Deployment guide index (Markdown): `https://ring0.run/deploy.md`
+- Migration guides (Markdown): `https://ring0.run/docs/migrate/from-runloop.md`, `https://ring0.run/docs/migrate/from-e2b.md`, `https://ring0.run/docs/migrate/from-daytona.md`, `https://ring0.run/docs/migrate/from-boat.md`
