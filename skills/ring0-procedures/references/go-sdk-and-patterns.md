@@ -29,6 +29,8 @@ At build time on ring0.run, the platform compiles your `package procedure` offli
 
 ### Complete Two-Phase Go Pattern (with Drift Revalidation)
 
+This example accepts positive USD amounts only. Keep integer cents in policy fields and Stripe requests. Display dollars and cents in the reviewer summary.
+
 ```go
 package procedure
 
@@ -91,6 +93,9 @@ func fetchCharge(ctx context.Context, chargeID string) (*stripeCharge, error) {
 }
 
 func Plan(ctx context.Context, in Input) (ring0.PlanResult[RefundPlan, Output], error) {
+	if in.RefundCents <= 0 || in.Currency != "usd" {
+		return ring0.Reject[RefundPlan](Output{Decision: "rejected", Reason: "expected positive USD cents"}), nil
+	}
 	charge, err := fetchCharge(ctx, in.ChargeID)
 	if err != nil {
 		return ring0.PlanResult[RefundPlan, Output]{}, err
@@ -114,7 +119,7 @@ func Plan(ctx context.Context, in Input) (ring0.PlanResult[RefundPlan, Output], 
 			"refund_cents": in.RefundCents,
 			"charge_id":    charge.ID,
 		},
-		Summary: fmt.Sprintf("Refund %d %s on charge %s", in.RefundCents, charge.Currency, charge.ID),
+		Summary: fmt.Sprintf("Refund USD %d.%02d on %s", in.RefundCents/100, in.RefundCents%100, charge.ID),
 	}), nil
 }
 
@@ -173,7 +178,8 @@ func Plan(ctx context.Context, in Input) (ring0.PlanResult[RefundPlan, Output], 
 	chargeID, okCharge := grant.FactString("charge_id")
 	maxCents, okMax := grant.FactInt64("max_amount_cents")
 	currency, okCurr := grant.FactString("currency")
-	if !okCharge || !okMax || !okCurr || in.ChargeID != chargeID || in.Currency != currency || in.RefundCents > maxCents {
+	if !okCharge || !okMax || !okCurr || currency != "usd" || in.ChargeID != chargeID ||
+		in.Currency != currency || in.RefundCents <= 0 || in.RefundCents > maxCents {
 		return ring0.Reject[RefundPlan](Output{Decision: "rejected", Reason: "input violates verified event grant"}), nil
 	}
 	return ring0.Propose(RefundPlan{
@@ -183,7 +189,7 @@ func Plan(ctx context.Context, in Input) (ring0.PlanResult[RefundPlan, Output], 
 		Reason:      in.Reason,
 	}, ring0.PlanMeta{
 		PolicyFields: map[string]any{"refund_cents": in.RefundCents, "charge_id": chargeID},
-		Summary:      fmt.Sprintf("Refund %d %s on %s", in.RefundCents, currency, chargeID),
+		Summary:      fmt.Sprintf("Refund USD %d.%02d on %s", in.RefundCents/100, in.RefundCents%100, chargeID),
 	}), nil
 }
 
@@ -353,48 +359,51 @@ Available via Hosted OAuth 2.1 MCP (`https://api.ring0.run/mcp` or `https://api.
 
 ## 4. CLI Commands (`ring0 procedures` and `ring0 authority`)
 
-Every command below is validated against the `ring0` CLI parser:
+Treat these commands as separate examples. Run only the requested operation. Use test credentials for refund examples. Invoking a Procedure or approving a held invocation can cause a write.
 
-```bash
-# Inspect and author Procedures
-ring0 procedures list
-ring0 procedures get my-proc
-ring0 procedures create --slug my-proc --name "My Procedure" --description "Deterministic workflow" --source ./procedure.go --input-schema ./input.json --output-schema ./output.json --capabilities ./caps.json --fixtures ./fixtures.json --authority ./authority.json
-ring0 procedures revise my-proc --summary "Add currency guard" --source ./procedure.go --authority ./authority.json
+### Inspect and author Procedures
 
-# Simulate, test ad-hoc inputs, and submit for human review
-ring0 procedures simulate my-proc --revision 1
-ring0 procedures test-input my-proc --input '{"charge_id":"ch_123","refund_cents":5000}' --simulate-decision approve --simulate-drift
-ring0 procedures test-input my-proc --input '{"charge_id":"ch_123","refund_cents":5000}' --authority-grant ./sample-grant.json
-ring0 procedures submit my-proc --revision 1
+- `ring0 procedures list`
+- `ring0 procedures get my-proc`
+- `ring0 procedures create --slug my-proc --name "My Procedure" --description "Deterministic workflow" --source ./procedure.go --input-schema ./input.json --output-schema ./output.json --capabilities ./caps.json --fixtures ./fixtures.json --authority ./authority.json`
+- `ring0 procedures revise my-proc --summary "Add currency guard" --source ./procedure.go --authority ./authority.json`
 
-# Human governance (approval, rollback, policy, kill switch)
-ring0 procedures approve my-proc --revision 1 --note "Reviewed permissions and fixtures"
-ring0 procedures request-changes my-proc --revision 2 --note "Tighten charge_id pattern"
-ring0 procedures rollback my-proc --revision 1 --note "Revert to rev 1"
-ring0 procedures policy my-proc --policy-field refund_cents --auto-approve-max 25000 --daily-value-cap 250000 --concurrency-key charge_id
-ring0 procedures policy my-proc --status disabled
+### Simulate, test ad-hoc inputs, and submit for human review
 
-# Invoke and manage invocations
-ring0 procedures invoke my-proc --input '{"charge_id":"ch_123","refund_cents":5000}' --idempotency-key refund-101
-ring0 procedures invoke my-proc --input '{"charge_id":"ch_123","refund_cents":5000}' --idempotency-key refund-102 --grant-id agrt_01jfk8x9m2a
-ring0 procedures invocations my-proc
-ring0 procedures invocation my-proc pinv_01jfk8x9m2a
-ring0 procedures decide my-proc pinv_01jfk8x9m2a --decision approve --note "Verified with finance"
-ring0 procedures cancel my-proc pinv_01jfk8x9m2a
-ring0 procedures retry-outbox my-proc pinv_01jfk8x9m2a
+- `ring0 procedures simulate my-proc --revision 1`
+- `ring0 procedures test-input my-proc --input '{"charge_id":"ch_123","refund_cents":5000,"currency":"usd","reason":"duplicate"}' --simulate-decision approve --simulate-drift`
+- `ring0 procedures test-input my-proc --input '{"charge_id":"ch_123","refund_cents":5000,"currency":"usd","reason":"duplicate"}' --authority-grant ./sample-grant.json`
+- `ring0 procedures submit my-proc --revision 1`
 
-# Event-Bound Authority sources and grants
-ring0 authority sources list
-ring0 authority sources get asrc_01jfk8x9m2a
-ring0 authority sources create --config ./source.json
-ring0 authority sources update asrc_01jfk8x9m2a --config ./source-pinned.json
-ring0 authority sources update asrc_01jfk8x9m2a --status disabled
-ring0 authority sources rotate-secret asrc_01jfk8x9m2a --grace-period-secs 3600
-ring0 authority sources test-extract asrc_01jfk8x9m2a --payload ./sample-event.json
-ring0 authority mint asrc_01jfk8x9m2a --payload ./event.json
-ring0 authority grants list --source-id asrc_01jfk8x9m2a --procedure-id my-proc --status active --limit 20
-ring0 authority grants get agrt_01jfk8x9m2a
-ring0 authority grants revoke agrt_01jfk8x9m2a --reason "Return cancelled"
-ring0 authority grants reconcile agrt_01jfk8x9m2a --action mark_consumed --note "Verified in Stripe"
-```
+### Human governance (approval, rollback, policy, kill switch)
+
+- `ring0 procedures approve my-proc --revision 1 --note "Reviewed permissions and fixtures"`
+- `ring0 procedures request-changes my-proc --revision 2 --note "Tighten charge_id pattern"`
+- `ring0 procedures rollback my-proc --revision 1`
+- `ring0 procedures policy my-proc --policy-field refund_cents --require-approval-always false --auto-approve-max 25000 --daily-value-cap 250000 --concurrency-key charge_id`
+- `ring0 procedures policy my-proc --status disabled`
+
+### Invoke and manage invocations
+
+- `ring0 procedures invoke my-proc --input '{"charge_id":"ch_123","refund_cents":5000,"currency":"usd","reason":"duplicate"}' --idempotency-key refund-101`
+- `ring0 procedures invoke my-proc --input '{"charge_id":"ch_123","refund_cents":5000,"currency":"usd","reason":"duplicate"}' --idempotency-key refund-102 --grant-id agrt_01jfk8x9m2a`
+- `ring0 procedures invocations my-proc`
+- `ring0 procedures invocation my-proc pinv_01jfk8x9m2a`
+- `ring0 procedures decide my-proc pinv_01jfk8x9m2a --decision approve --note "Verified with finance"`
+- `ring0 procedures cancel my-proc pinv_01jfk8x9m2a`
+- `ring0 procedures retry-outbox my-proc pinv_01jfk8x9m2a`
+
+### Event-Bound Authority sources and grants
+
+- `ring0 authority sources list`
+- `ring0 authority sources get asrc_01jfk8x9m2a`
+- `ring0 authority sources create --config ./source.json`
+- `ring0 authority sources update asrc_01jfk8x9m2a --config ./source-pinned.json`
+- `ring0 authority sources update asrc_01jfk8x9m2a --status disabled`
+- `ring0 authority sources rotate-secret asrc_01jfk8x9m2a --grace-period-secs 3600`
+- `ring0 authority sources test-extract asrc_01jfk8x9m2a --payload ./sample-event.json`
+- `ring0 authority mint asrc_01jfk8x9m2a --payload ./event.json`
+- `ring0 authority grants list --source-id asrc_01jfk8x9m2a --procedure-id my-proc --status active --limit 20`
+- `ring0 authority grants get agrt_01jfk8x9m2a`
+- `ring0 authority grants revoke agrt_01jfk8x9m2a --reason "Return cancelled"`
+- `ring0 authority grants reconcile agrt_01jfk8x9m2a --action mark_consumed --note "Verified in Stripe"`

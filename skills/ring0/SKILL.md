@@ -47,7 +47,7 @@ SBX_ID=$(ring0 --json new --name dev-box --size small --idle-hibernate-secs 600 
 ring0 exec "$SBX_ID" --cwd /workspace -- uname -a
 
 # Disconnect-safe durable run (persists up to 16 MiB / 24h on host, resumable by byte offset)
-RUN_ID=$(ring0 --json exec --detach --idempotency-key build-1 "$SBX_ID" -- npm test | jq -r .id)
+RUN_ID=$(ring0 --json exec --detach --idempotency-key build-1 "$SBX_ID" -- npm test | jq -er .run_id) &&
 ring0 logs "$SBX_ID" "$RUN_ID" --offset 0 --follow
 ring0 runs "$SBX_ID"
 ring0 cancel "$SBX_ID" "$RUN_ID"
@@ -93,4 +93,6 @@ Load the matching reference file on demand for exact parameters, schemas, and re
 
 - Complete single-file reference: `https://ring0.run/llms-full.txt`
 - OpenAPI 3.1 YAML schema: `https://ring0.run/openapi/v1.yaml`
+- Safe YOLO overview (Markdown): `https://ring0.run/docs/guides/safe-yolo-overview.md`
+- Agent API access diagnostics (Markdown): `https://ring0.run/docs/guides/agent-access.md`
 - Deployment guide index (Markdown): `https://ring0.run/deploy.md`

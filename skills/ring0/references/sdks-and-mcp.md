@@ -88,7 +88,7 @@ const sbx = await client.createSandbox({
 });
 const active = await client.listSandboxes({ state: "running", size: "small", name: "worker", label: "team:ml", limit: 20, offset: 0 });
 const run = await client.startRun(sbx.id, { cmd: "npm test", idempotency_key: "test-1" });
-const chunk = await client.readRunOutput(sbx.id, run.id, { offset: 0 });
+const chunk = await client.readRunOutput(sbx.id, run.run_id, { offset: 0 });
 await client.resizeSandbox(sbx.id, { size: "default" });
 const usage = await client.getBillingUsage({ group_by: "label:team", label: "env:prod" });
 ```
@@ -114,7 +114,7 @@ sbx = client.create_sandbox(
 )
 active = client.list_sandboxes(state="running", size="small", name="py-worker", label="team:ml", limit=20, offset=0)
 run = client.start_run(sbx.id, cmd="pytest -q", idempotency_key="pytest-1")
-out = client.read_run_output(sbx.id, run.id, offset=0)
+out = client.read_run_output(sbx.id, run.run_id, offset=0)
 client.resize_sandbox(sbx.id, "default")
 usage = client.get_billing_usage(group_by="label:team", label="env:prod")
 ```

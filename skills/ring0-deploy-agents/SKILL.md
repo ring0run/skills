@@ -66,7 +66,7 @@ SAFE_ID=$(ring0 --json new \
 
 ## Step 4: Day-2 Operations
 
-- **Disconnect-safe agent tasks:** `RUN_ID=$(ring0 --json exec --detach "$SAFE_ID" --cwd /root/app -- <cmd> | jq -r .id)` and follow via `ring0 logs "$SAFE_ID" "$RUN_ID" --offset 0 --follow`.
+- **Disconnect-safe agent tasks:** `RUN_ID=$(ring0 --json exec --detach "$SAFE_ID" --cwd /root/app -- <cmd> | jq -er .run_id)` and follow via `ring0 logs "$SAFE_ID" "$RUN_ID" --offset 0 --follow`.
 - **Parallel experiments:** `FORK_ID=$(ring0 --json fork "$SAFE_ID" --mode live --name alt | jq -r .id)` (1.59 s live RAM+disk fork inheriting egress policy).
 - **Interactive TUI / onboarding:** `ring0 ssh "$SAFE_ID"`.
 - **Web UI / PR preview link:** `ring0 review "$SAFE_ID" --port 3000 --ttl 3600`.

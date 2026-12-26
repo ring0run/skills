@@ -121,7 +121,7 @@ When binding a Procedure to verified external events (`stripe_v1`, `standard_web
      --fixtures ./fixtures.json \
      --authority ./authority.json
    ring0 procedures simulate refund-return --revision 1
-   ring0 procedures test-input refund-return --input '{"charge_id":"ch_1234","refund_cents":4500}' --authority-grant ./sample-grant.json
+   ring0 procedures test-input refund-return --input '{"charge_id":"ch_1234","refund_cents":4500,"currency":"usd","reason":"duplicate"}' --authority-grant ./sample-grant.json
    ring0 procedures submit refund-return --revision 1
    ```
 3. **Pin the approved Procedure on the Authority Source** (omitting `manifest_sha256` automatically snapshots the active approved manifest digest):
@@ -132,7 +132,7 @@ When binding a Procedure to verified external events (`stripe_v1`, `standard_web
    ```bash
    ring0 authority grants list --procedure-id refund-return --status active --limit 20
    ring0 procedures invoke refund-return \
-     --input '{"charge_id":"ch_1234","refund_cents":4500}' \
+     --input '{"charge_id":"ch_1234","refund_cents":4500,"currency":"usd","reason":"duplicate"}' \
      --idempotency-key return-4812-1 \
      --grant-id agrt_01jfk8x9m2a
    ```
