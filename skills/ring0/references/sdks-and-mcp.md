@@ -2,7 +2,7 @@
 
 All official client packages are open source under `github.com/ring0run`.
 
-## 1. Zero-Auth Public Docs MCP (`https://ring0.run/docs/mcp`) & Hosted Control Plane MCP (`https://api.ring0.run/mcp`, 216 Tools)
+## 1. Zero-Auth Public Docs MCP (`https://ring0.run/docs/mcp`) & Hosted Control Plane MCP (`https://api.ring0.run/mcp`, 219 Tools)
 
 ### Zero-Auth Public Docs MCP (No Account Required)
 
@@ -28,7 +28,7 @@ claude mcp add --transport http ring0 https://api.ring0.run/mcp
 
 ### Local Stdio (`@ring0/mcp-server`)
 
-Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 216 tools, `--toolsets core` (`RING0_MCP_TOOLSETS`), `--sandbox <SANDBOX_ID>` (`RING0_MCP_SANDBOX`), and `[redacted]` output scrubbing:
+Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 auth login`), sharing the exact same 219 tools, `--toolsets core` (`RING0_MCP_TOOLSETS`), `--sandbox <SANDBOX_ID>` (`RING0_MCP_SANDBOX`), and `[redacted]` output scrubbing:
 
 ```json
 {
@@ -46,11 +46,11 @@ Runs locally using `RING0_API_KEY` or `~/.ring0/credentials.json` (from `ring0 a
 
 Select a plan in the [Console](https://ring0.run/console) before using the CLI, SDKs or MCP.
 
-Exported tools (216 across 19 toolsets):
+Exported tools (219 across 19 toolsets):
 - **Sandboxes, Schedules & Checkpoints (`sandboxes`, 32):** `ring0_create_sandbox` (supports optional org vault `secrets`, one-flag `credential_packs` (`github:ro|rw`, `npm`, `oci`), compute spend cap, zero-retention `ephemeral: true`, unique `external_id` / `on_conflict`, `ttl_warning_secs`, `pre_hibernate_grace_secs`, `pre_delete_grace_secs`, and indexed `labels`), `ring0_get_or_create_named_sandbox`, `ring0_get_named_sandbox`, `ring0_list_sandboxes` (supports optional `state`, `size`, `name`, `label`, `label_key`, `label_value`, `limit`, `offset`), `ring0_get_sandbox`, `ring0_update_sandbox`, `ring0_resize_sandbox`, `ring0_destroy_sandbox`, `ring0_hibernate`, `ring0_wake`, `ring0_get_keep_awake`, `ring0_set_keep_awake`, `ring0_release_keep_awake`, `ring0_get_sandbox_timeline`, `ring0_stop_sandbox`, `ring0_fork` (supports optional `ephemeral: true` and `labels`; omit or pass `false` to promote an ephemeral sandbox into a persistent fork), `ring0_recover_sandbox`, `ring0_get_sandbox_metrics`, `ring0_sandbox_right_sizing`, `ring0_create_preview_token`, `ring0_list_preview_ports`, `ring0_set_preview_ports`, `ring0_delete_preview_port`, `ring0_exec`, `ring0_create_schedule`, `ring0_list_schedules`, `ring0_delete_schedule`, `ring0_create_checkpoint`, `ring0_list_checkpoints`, `ring0_rewind_sandbox`, `ring0_delete_checkpoint`, `ring0_mint_sandbox_oidc_token` (note: microVM `deletion_protection` is disabled by default, read-only over MCP/SDK/CLI/API, and can only be toggled from an authenticated Dashboard UI session; deleting a protected microVM returns `409 deletion_protected` until disabled in the Dashboard UI; ephemeral sandboxes auto-destroy on stop or idle timeout and return `409 ephemeral_sandbox` on manual hibernation or persistent snapshot creation)
 - **Files (`files`, 2):** `ring0_read_file`, `ring0_write_file`
 - **Durable Runs & Agent Prompts (`runs`, 7):** `ring0_start_run`, `ring0_list_runs`, `ring0_get_run`, `ring0_wait_run`, `ring0_read_run_output`, `ring0_cancel_run`, `ring0_prompt_sandbox`
-- **Safe YOLO Egress, Approvals, Guardrails, VCR & VLANs (`network`, 23):** `ring0_update_network_policy`, `ring0_get_network_policy_observations`, `ring0_lock_network_policy`, `ring0_allow_network_policy_domain`, `ring0_relearn_network_policy`, `ring0_list_all_approvals`, `ring0_list_approvals`, `ring0_resolve_approval`, `ring0_list_vlans`, `ring0_create_vlan`, `ring0_delete_vlan`, `ring0_attach_sandbox_vlan`, `ring0_detach_sandbox_vlan`, `ring0_reset_doom_loop`, `ring0_list_cassettes`, `ring0_create_cassette`, `ring0_get_cassette`, `ring0_delete_cassette`, `ring0_flush_vcr`, `ring0_get_vlan_tailscale`, `ring0_configure_vlan_tailscale`, `ring0_disconnect_vlan_tailscale`, `ring0_test_upstream_proxy`
+- **Safe YOLO Egress, Approvals, Guardrails, VCR & VLANs (`network`, 26):** `ring0_update_network_policy`, `ring0_get_network_policy_observations`, `ring0_lock_network_policy`, `ring0_allow_network_policy_domain`, `ring0_relearn_network_policy`, `ring0_list_all_approvals`, `ring0_list_approvals`, `ring0_resolve_approval`, `ring0_list_vlans`, `ring0_create_vlan`, `ring0_delete_vlan`, `ring0_attach_sandbox_vlan`, `ring0_detach_sandbox_vlan`, `ring0_reset_doom_loop`, `ring0_list_cassettes`, `ring0_create_cassette`, `ring0_get_cassette`, `ring0_delete_cassette`, `ring0_flush_vcr`, `ring0_get_vlan_tailscale`, `ring0_configure_vlan_tailscale`, `ring0_disconnect_vlan_tailscale`, `ring0_list_vlan_grants`, `ring0_create_vlan_grant`, `ring0_delete_vlan_grant`, `ring0_test_upstream_proxy`
 - **Desktop, Recording & Browser (`desktop`, 9):** `ring0_start_desktop`, `ring0_stop_desktop`, `ring0_desktop_screenshot`, `ring0_desktop_input`, `ring0_get_desktop_recording_status`, `ring0_start_desktop_recording`, `ring0_stop_desktop_recording`, `ring0_start_browser`, `ring0_stop_browser`
 - **Snapshots & CoW Volumes (`storage`, 9):** `ring0_create_snapshot`, `ring0_list_snapshots`, `ring0_delete_snapshot`, `ring0_list_volumes`, `ring0_create_volume`, `ring0_get_volume`, `ring0_update_volume`, `ring0_snapshot_volume`, `ring0_delete_volume`
 - **Custom Templates & Warm Pools (`templates`, 6):** `ring0_list_templates`, `ring0_create_template`, `ring0_get_template`, `ring0_update_template`, `ring0_delete_template`, `ring0_build_template`
