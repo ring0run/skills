@@ -1,6 +1,6 @@
 ---
 name: ring0
-description: Provision, operate, and automate ring0.run isolated KVM microVMs via the ring0 CLI (v0.3.0), Zero-Auth Docs MCP (https://ring0.run/docs/mcp), Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp) and @ring0/mcp-server (219 tools, 100% API parity), TypeScript/Python SDKs, and REST API. Use when running commands, tests, RL rollouts, or batch evals in cloud sandboxes, managing named sandboxes, managed credential packs, native SSH gateway, Wake-on-TCP VLAN grants, sleep auto-delete retention, API key grace rotation/disable/usage, OTLP export, governed Go Procedures, live resizing, right-sizing advice, CI job debugging, custom templates, Safe YOLO egress, upstream proxies, OIDC WIF, Slack approvals, tainted-volume DLP, Tailscale VLAN peering, hibernation, live forks, rewind, VCR cassettes, crash artifacts, durable runs, preview links, or agent deployments.
+description: Provision, operate, and automate ring0.run isolated KVM microVMs via the ring0 CLI (v0.3.0), Zero-Auth Docs MCP (https://ring0.run/docs/mcp), Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp) and @ring0/mcp-server (223 tools, 100% API parity), TypeScript/Python SDKs, and REST API. Use when running commands, tests, RL rollouts, or batch evals in cloud sandboxes, managing named sandboxes, managed credential packs, native SSH gateway, Wake-on-TCP VLAN grants, passkey step-up approvals and bounded leases, sleep auto-delete retention, API key grace rotation/disable/usage, OTLP export, governed Go Procedures, live resizing, right-sizing advice, CI job debugging, custom templates, Safe YOLO egress, upstream proxies, OIDC WIF, Slack approvals, tainted-volume DLP, Tailscale VLAN peering, hibernation, live forks, rewind, VCR cassettes, crash artifacts, durable runs, preview links, or agent deployments.
 license: MIT
 metadata:
   author: ring0.run
@@ -31,7 +31,7 @@ An active subscription is required to provision workloads. If the API returns `s
      ring0 run --size small --ttl 1800 --keep-on-failure --preview-port 3000 -- npm test
      ```
    - **Persistent workspace or multi-step workflow:** boot with `ring0 --json new`, run commands with `ring0 exec`, use `--detach` + `ring0 logs --follow` for long jobs, live-fork before risky refactors (`ring0 fork --mode live`), generate reviewer links (`ring0 review`), and `ring0 hibernate` between tasks.
-   - **MCP clients (Claude Desktop, Claude Code, Cursor, ChatGPT, Windsurf):** connect to the hosted OAuth 2.1 Streamable HTTP server at `https://api.ring0.run/mcp` (supports browser OAuth 2.1 login and Bearer API keys, 219 tools), connect with zero auth for docs search/read at `https://ring0.run/docs/mcp`, or run local stdio via `npx -y @ring0/mcp-server`.
+   - **MCP clients (Claude Desktop, Claude Code, Cursor, ChatGPT, Windsurf):** connect to the hosted OAuth 2.1 Streamable HTTP server at `https://api.ring0.run/mcp` (supports browser OAuth 2.1 login and Bearer API keys, 223 tools), connect with zero auth for docs search/read at `https://ring0.run/docs/mcp`, or run local stdio via `npx -y @ring0/mcp-server`.
    - **Deterministic, human-governed operational workflows (refunds, payouts, hotfix merges, privileged writes):** use the dedicated `ring0-procedures` skill (`github.com/ring0run/procedure-go/ring0`, `ring0 procedures`, and the 26 MCP `procedures` tools).
    - **Application code:** use `@ring0/sdk` (TypeScript/Node 20+) or `ring0-sdk` (Python 3.10+), or inspect `https://ring0.run/openapi/v1.yaml`.
 
@@ -88,7 +88,7 @@ Load the matching reference file on demand for exact parameters, schemas, and re
 - Two-phase Safe YOLO egress, vault injection, spend caps, and approvals: `references/safe-yolo-egress.md`
 - Live-verified agent deployment guides (with direct Markdown URLs): `references/deploy-guides.md`
 - Copy-paste migration guides from Runloop/Ona, E2B, Daytona, and Boat.dev (with direct Markdown URLs): `references/migration-guides.md`
-- Hosted MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (219 tools), Zero-Auth Docs MCP (`https://ring0.run/docs/mcp`), `@ring0/sdk`, `ring0-sdk`, adapters, and OpenAPI 3.1: `references/sdks-and-mcp.md`
+- Hosted MCP (`https://api.ring0.run/mcp`) & `@ring0/mcp-server` (223 tools), Zero-Auth Docs MCP (`https://ring0.run/docs/mcp`), `@ring0/sdk`, `ring0-sdk`, adapters, and OpenAPI 3.1: `references/sdks-and-mcp.md`
 
 ## Live Documentation Endpoints
 
