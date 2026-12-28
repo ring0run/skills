@@ -4,7 +4,7 @@ description: Deploy autonomous coding and personal AI agents (Claude Code, OpenA
 license: MIT
 metadata:
   author: ring0.run
-  version: "0.3.0"
+  version: "0.4.0"
   homepage: https://ring0.run/docs/deploy
 ---
 
@@ -24,7 +24,7 @@ Store whichever provider keys the agent needs (`ANTHROPIC_API_KEY`, `OPENAI_API_
 
 ## Step 2: Fetch the Exact Live-Verified Guide (Markdown Twin)
 
-Each supported agent has a token-efficient raw Markdown guide synchronized with `ring0` CLI `v0.3.0+`:
+Each supported agent has a token-efficient raw Markdown guide synchronized with `ring0` CLI `v0.4.0+`:
 
 - **Claude Code:** `https://ring0.run/deploy/claude-code.md`
 - **Codex CLI:** `https://ring0.run/deploy/codex.md`

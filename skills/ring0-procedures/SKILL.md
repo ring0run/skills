@@ -1,10 +1,10 @@
 ---
 name: ring0-procedures
-description: Author, simulate, submit for human review, and invoke deterministic two-phase Go Procedures and Event-Bound Authority workflows on ring0.run via Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp), @ring0/mcp-server, and the ring0 CLI (v0.3.0). Use whenever a user asks an agent to codify a repeatable, high-stakes, event-bound, or approval-gated operational workflow (such as webhook-authorized Stripe refunds, vendor payouts, GitHub hotfix merges, DNS or infrastructure changes, or account actions) that must run deterministically with strict schemas, verified single-use event grants, vault-bound secrets, host-enforced spend or approval thresholds, offline adversarial simulation, and signed receipts.
+description: Author, simulate, submit for human review, and invoke deterministic two-phase Go Procedures and Event-Bound Authority workflows on ring0.run via Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp), @ring0/mcp-server, and the ring0 CLI (v0.4.0). Use whenever a user asks an agent to codify a repeatable, high-stakes, event-bound, or approval-gated operational workflow (such as webhook-authorized Stripe refunds, vendor payouts, GitHub hotfix merges, DNS or infrastructure changes, or account actions) that must run deterministically with strict schemas, verified single-use event grants, vault-bound secrets, host-enforced spend or approval thresholds, offline adversarial simulation, and signed receipts.
 license: MIT
 metadata:
   author: ring0.run
-  version: "0.3.0"
+  version: "0.4.0"
   homepage: https://ring0.run/docs/guides/procedures
 ---
 

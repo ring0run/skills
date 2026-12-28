@@ -1,4 +1,4 @@
-# ring0 CLI Reference (v0.3.0)
+# ring0 CLI Reference (v0.4.0)
 
 Every command below is checked against the real `ring0` CLI parser in CI.
 

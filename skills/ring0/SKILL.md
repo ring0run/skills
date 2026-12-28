@@ -1,10 +1,10 @@
 ---
 name: ring0
-description: Provision, operate, and automate ring0.run isolated KVM microVMs via the ring0 CLI (v0.3.0), Zero-Auth Docs MCP (https://ring0.run/docs/mcp), Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp) and @ring0/mcp-server (223 tools, 100% API parity), TypeScript/Python SDKs, and REST API. Use when running commands, tests, RL rollouts, or batch evals in cloud sandboxes, managing named sandboxes, managed credential packs, native SSH gateway, Wake-on-TCP VLAN grants, passkey step-up approvals and bounded leases, sleep auto-delete retention, API key grace rotation/disable/usage, OTLP export, governed Go Procedures, live resizing, right-sizing advice, CI job debugging, custom templates, Safe YOLO egress, upstream proxies, OIDC WIF, Slack approvals, tainted-volume DLP, Tailscale VLAN peering, hibernation, live forks, rewind, VCR cassettes, crash artifacts, durable runs, preview links, or agent deployments.
+description: Provision, operate, and automate ring0.run isolated KVM microVMs via the ring0 CLI (v0.4.0), Zero-Auth Docs MCP (https://ring0.run/docs/mcp), Hosted OAuth 2.1 MCP (https://api.ring0.run/mcp) and @ring0/mcp-server (223 tools, 100% API parity), TypeScript/Python SDKs, and REST API. Use when running commands, tests, RL rollouts, or batch evals in cloud sandboxes, managing named sandboxes, managed credential packs, native SSH gateway, Wake-on-TCP VLAN grants, passkey step-up approvals and bounded leases, sleep auto-delete retention, API key grace rotation/disable/usage, OTLP export, governed Go Procedures, live resizing, right-sizing advice, CI job debugging, custom templates, Safe YOLO egress, upstream proxies, OIDC WIF, Slack approvals, tainted-volume DLP, Tailscale VLAN peering, hibernation, live forks, rewind, VCR cassettes, crash artifacts, durable runs, preview links, or agent deployments.
 license: MIT
 metadata:
   author: ring0.run
-  version: "0.3.0"
+  version: "0.4.0"
   homepage: https://ring0.run
 ---
 
@@ -16,7 +16,7 @@ An active subscription is required to provision workloads. If the API returns `s
 
 ## Default Workflow
 
-1. **Check CLI installation and version (`v0.3.0+`):**
+1. **Check CLI installation and version (`v0.4.0+`):**
    ```bash
    ring0 --version || curl -fsSL https://ring0.run/install.sh | sh
    ```
@@ -35,7 +35,7 @@ An active subscription is required to provision workloads. If the API returns `s
    - **Deterministic, human-governed operational workflows (refunds, payouts, hotfix merges, privileged writes):** use the dedicated `ring0-procedures` skill (`github.com/ring0run/procedure-go/ring0`, `ring0 procedures`, and the 26 MCP `procedures` tools).
    - **Application code:** use `@ring0/sdk` (TypeScript/Node 20+) or `ring0-sdk` (Python 3.10+), or inspect `https://ring0.run/openapi/v1.yaml`.
 
-## Core CLI Commands (`ring0 v0.3.0`)
+## Core CLI Commands (`ring0 v0.4.0`)
 
 Always pass `--json` when scripting so IDs can be parsed cleanly with `jq`.
 

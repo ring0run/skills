@@ -4,7 +4,7 @@ description: Configure ephemeral bare-metal GitHub Actions microVM runners on ri
 license: MIT
 metadata:
   author: ring0.run
-  version: "0.3.0"
+  version: "0.4.0"
   homepage: https://ring0.run/docs
 ---
 
