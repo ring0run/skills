@@ -67,7 +67,7 @@ Exported tools (223 across 19 toolsets):
 - **Account, Billing, Audit & Nodes (`account`, 19):** `ring0_health`, `ring0_get_me`, `ring0_get_account_overview`, `ring0_get_balance`, `ring0_billing_usage`, `ring0_sandbox_usage`, `ring0_get_billing_plans`, `ring0_create_billing_checkout`, `ring0_create_billing_portal`, `ring0_list_nodes`, `ring0_list_audit_logs`, `ring0_create_ws_ticket`, `ring0_docs_ask`, `ring0_get_oidc_jwks`, `ring0_list_oidc_trust_bindings`, `ring0_create_oidc_trust_binding`, `ring0_delete_oidc_trust_binding`, `ring0_list_passkeys`, `ring0_delete_passkey`
 - **Procedures & Event-Bound Authority (`procedures`, 26):** `list_procedures`, `create_procedure`, `get_procedure`, `create_procedure_revision`, `simulate_procedure`, `submit_procedure_for_approval`, `test_procedure_input`, `save_procedure_test_case`, `approve_procedure`, `update_procedure_policy`, `invoke_procedure`, `list_procedure_invocations`, `get_procedure_invocation`, `decide_procedure_approval`, `act_on_procedure_invocation`, `list_authority_sources`, `create_authority_source`, `get_authority_source`, `update_authority_source`, `rotate_authority_source_secret`, `test_authority_source_extract`, `mint_authority_event`, `list_authority_grants`, `get_authority_grant`, `revoke_authority_grant`, `reconcile_authority_grant`
 
-## 2. TypeScript SDK (`@ring0/sdk` v0.13.0, Node 20+, zero runtime deps)
+## 2. TypeScript SDK (`@ring0/sdk` v0.14.0, Node 20+, zero runtime deps)
 
 ```bash
 npm install @ring0/sdk
@@ -93,7 +93,7 @@ await client.resizeSandbox(sbx.id, { size: "default" });
 const usage = await client.getBillingUsage({ group_by: "label:team", label: "env:prod" });
 ```
 
-## 3. Python SDK (`ring0-sdk` v0.12.0, Python 3.10+, zero runtime deps)
+## 3. Python SDK (`ring0-sdk` v0.13.0, Python 3.10+, zero runtime deps)
 
 ```bash
 pip install ring0-sdk
@@ -122,7 +122,7 @@ usage = client.get_billing_usage(group_by="label:team", label="env:prod")
 ## 4. Go Procedures SDK & Ecosystem Adapters
 
 - **Go Procedures SDK (`github.com/ring0run/procedure-go/ring0`):** zero-dependency helper SDK for authoring deterministic two-phase Go Procedures (`Plan` and `Execute`), injected automatically during offline compilation and installable locally via `go get github.com/ring0run/procedure-go/ring0`.
-- **Capy Org Docks (`@ring0/capy-dock` v0.1.0):** `npm install -g @ring0/capy-dock` (`ring0-capy-dock` `--dispatch` driver + zero-Node `scripts/dispatch.sh` + `warmup`/`verify` helpers) implementing Capy's full Org Docks contract including Project Snapshots (`commit`, `image_list`, `image_delete`).
+- **Capy Org Docks (`@ring0/capy-dock` v0.2.0):** `npm install -g @ring0/capy-dock` (`ring0-capy-dock` `--dispatch` driver + zero-Node `scripts/dispatch.sh` + `warmup`/`verify` helpers) implementing Capy's full Org Docks contract including Project Snapshots (`commit`, `image_list`, `image_delete`).
 - **Gas City (`ring0-gascity-pack` v0.6.0):** `npm install ring0-gascity-pack` for `bootCity()` whole-city persistent microVMs and `pack.toml` Exec Session Provider (`protocol = 0`).
 - **Vercel Eve (`@ring0/eve-adapter` v0.5.0):** `npm install @ring0/eve-adapter` drop-in sandbox provider (`transformHeaders`, `forwardURL`, OIDC JWT).
 - **GitHub Actions (`ring0run/setup-ring0@v1`):** SHA-256 verified CLI installer action plus ephemeral bare-metal runners.
