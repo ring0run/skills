@@ -130,6 +130,17 @@ ring0 otel set --endpoint https://otlp.example.com/v1/traces --auth-secret-ref s
 ring0 otel test
 ring0 otel rm
 
+ring0 alarms list
+ring0 alarms create --name "Agent Heartbeat" --sandbox <sandbox-id> --condition inactivity --window 24h --domain api.anthropic.com --require-success --when-not-running fire-on-unexpected-stop --webhook --slack
+ring0 alarms create --name "Inference Error Spike" --label env=prod --condition error-spike --window 15m --min-requests 5 --error-rate-pct 80
+ring0 alarms get <alarm-id>
+ring0 alarms update <alarm-id> --disabled
+ring0 alarms mute <alarm-id> --duration 24h
+ring0 alarms mute <alarm-id> --duration 0
+ring0 alarms test <alarm-id>
+ring0 alarms events <alarm-id> --limit 50
+ring0 alarms delete <alarm-id>
+
 ring0 keys list
 ring0 keys create --name ci-runner --auto-scope-days 7 --expires-days 90
 ring0 keys lock <key-id>
@@ -139,6 +150,7 @@ ring0 keys revoke <key-id>
 ring0 policy show <sandbox-id>
 ring0 policy lock <sandbox-id>
 ring0 policy allow <sandbox-id> api.stripe.com
+ring0 policy observe-l7 <sandbox-id> --observe-l7-domain api.anthropic.com
 ring0 policy relearn <sandbox-id> --window 24h
 
 ring0 audit --limit 50
